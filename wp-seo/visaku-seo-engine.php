@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Visaku SEO Engine (MU)
  * Description: Lapisan SEO teknis otomatis untuk situs WordPress Visaku (id, co.id, co, org, sbs). Tanpa ubah DNS. Aman bersama AIOSEO / Yoast / RankMath.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Visaku
  *
  * PASANG: unggah file ini ke  wp-content/mu-plugins/  (buat foldernya bila belum ada). Langsung aktif, tidak perlu diaktifkan.
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 if (defined('VSK_SEO_LOADED')) {
     return;
 }
-define('VSK_SEO_LOADED', '1.1.0');
+define('VSK_SEO_LOADED', '1.2.0');
 
 /* ==========================================================================
  * 1. KONFIGURASI  (ubah di sini; kunci = domain tanpa www)
@@ -24,6 +24,7 @@ function vsk_seo_sites()
 {
     return array(
         'visaku.id' => array(
+            'verify'     => array('google' => 'TqAv6EIWh-qe3ZMqkxWIwrmJn3kc_1yHrtdlxAjSXLA'),
             'lang'       => 'id',
             'home_title' => 'Jasa KITAS, Visa & RPTKA Indonesia | Visaku sejak 2009',
             'home_desc'  => 'Jasa pengurusan KITAS, KITAP, visa kerja, RPTKA, MERP, dan legalitas usaha untuk WNA di Indonesia. Proses resmi, biaya transparan, konsultasi gratis via WhatsApp.',
@@ -48,6 +49,7 @@ function vsk_seo_sites()
             ),
         ),
         'visaku.co.id' => array(
+            'verify'     => array('google' => '8x2Ftby0G14X84X7pomRcOJTdTyMAa_XQ-qMhm46Guk'),
             'lang'       => 'id',
             'home_title' => 'Visaku Indonesia | Konsultan Legalitas Visa, KITAS & PT PMA',
             'home_desc'  => 'Konsultan legalitas untuk ekspatriat dan investor: visa kerja, KITAS, KITAP, RPTKA, pendirian PT PMA, dan perizinan usaha di seluruh Indonesia.',
@@ -56,6 +58,7 @@ function vsk_seo_sites()
             'auto_links' => array(),
         ),
         'visaku.org' => array(
+            'verify'     => array('google' => 'GadvIVxw1WpoPT3NPU8IBBjYnejnBxYcA_DreppFol4'),
             'lang'       => 'id',
             'home_title' => 'Visaku.org | Kabar & Panduan KITAS, Visa Indonesia Terbaru',
             'home_desc'  => 'Berita, panduan, dan analisis terbaru seputar KITAS, KITAP, visa, dan kebijakan imigrasi Indonesia untuk WNA dan HRD perusahaan.',
@@ -65,6 +68,7 @@ function vsk_seo_sites()
             'offtopic_noindex' => true,   // artikel di luar topik imigrasi/visa otomatis noindex
         ),
         'visaku.co' => array(
+            'verify'     => array('google' => '_K68jdVpY1fH0c9y2PCU41YP0OBhSAi9VpMmrujirvY'),
             'lang'       => 'en',
             'home_title' => 'Indonesia Visa & KITAS Services | e-Visa, Digital Nomad, KITAP | Visaku',
             'home_desc'  => 'Apply for your Indonesia e-Visa, KITAS or KITAP online. Single and multiple entry visas, digital nomad visa, PMA company setup. Fast, official and transparent.',
