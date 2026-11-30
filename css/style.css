@@ -276,8 +276,8 @@ table.cmp{width:100%;border-collapse:collapse;min-width:680px}
 .footer{background:var(--navy-950);color:#a9b6cc;padding:4.5rem 0 1.5rem;font-size:.92rem}
 .footer a{color:#cbd6ea}.footer a:hover{color:var(--gold-300)}
 .f-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
-.f-logo{background:#fff;border-radius:12px;padding:.7rem 1rem;display:inline-block;margin-bottom:1.2rem}
-.f-logo img{height:38px}
+.f-logo{display:inline-block;margin-bottom:1.2rem}
+.f-logo img{height:64px;width:auto}
 .footer h5{font-family:var(--sans);color:#fff;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 1.1rem;font-weight:700}
 .footer li{padding:.28rem 0}
 .f-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.5rem;font-size:.8rem;color:#7d8da8}

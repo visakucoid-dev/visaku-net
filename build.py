@@ -229,7 +229,7 @@ def footer():
 <footer class="footer"><div class="container">
   <div class="f-grid">
     <div>
-      <a class="f-logo" href="{H("index.html")}"><img src="{A("assets/logo.png")}" alt="Visaku"></a>
+      <span class="f-logo"><img src="{A("assets/amertakerta.png")}" alt="Amertakerta" width="208" height="80"></span>
       <p style="max-width:340px">{tr("Mitra legalitas ekspatriat, investor, dan keluarga WNA di Indonesia: visa, KITAS/KITAP, izin kerja TKA, hingga legalitas usaha — resmi, transparan, tepat waktu.", "Legal partner for expatriates, investors and foreign families in Indonesia: visas, KITAS/KITAP, work authorization and business legality — official, transparent, on time.")}</p>
       <ul>
         <li><a href="tel:+{WA_NUMBER}">{WA_DISPLAY}</a></li>
