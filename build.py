@@ -229,7 +229,7 @@ def footer():
 <footer class="footer"><div class="container">
   <div class="f-grid">
     <div>
-      <span class="f-logo"><img src="{A("assets/amertakerta.png")}" alt="Amertakerta" width="208" height="80"></span>
+      <a class="f-logo" href="https://visaku.id/amertakerta" target="_blank" rel="noopener" aria-label="Amertakerta"><img src="{A("assets/amertakerta.png")}" alt="Amertakerta" width="143" height="55"></a>
       <p style="max-width:340px">{tr("Mitra legalitas ekspatriat, investor, dan keluarga WNA di Indonesia: visa, KITAS/KITAP, izin kerja TKA, hingga legalitas usaha — resmi, transparan, tepat waktu.", "Legal partner for expatriates, investors and foreign families in Indonesia: visas, KITAS/KITAP, work authorization and business legality — official, transparent, on time.")}</p>
       <ul>
         <li><a href="tel:+{WA_NUMBER}">{WA_DISPLAY}</a></li>
@@ -429,7 +429,7 @@ def vsk_footer():
 <div class="vsk-footer__in">
 <div class="vsk-footer__top">
 <div class="vsk-footer__brand">
-<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-white.png")}" alt="VISAKU" width="150" height="43" loading="lazy"></a>
+<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-footer.png")}" alt="VISAKU" width="150" height="43" loading="lazy"></a>
 <p class="vsk-footer__about">{tr("Informasi dan layanan keimigrasian, perizinan, dan pendirian usaha untuk warga negara asing di Indonesia.", "Immigration information and services, permits and business setup for foreign nationals in Indonesia.")}</p>
 </div>
 {layanan}{komunitas}{bantuan}
