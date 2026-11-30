@@ -33,7 +33,7 @@ jobs:
           git config user.name "visaku-bot"
           git config user.email "bot@visaku.net"
           git add -A data
-          git diff --cached --quiet || (git commit -m "chore: auto-update news [skip ci]" && git pull --rebase origin main && git push)
+          git diff --cached --quiet || (git commit -m "chore: auto-update news [skip ci]" && git pull --rebase --autostash -X theirs origin main && git push)
       - name: Siapkan folder publikasi
         run: |
           mkdir _site
