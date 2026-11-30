@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Visaku SEO Engine (MU)
  * Description: Lapisan SEO teknis otomatis untuk situs WordPress Visaku (id, co.id, co, org, sbs). Tanpa ubah DNS. Aman bersama AIOSEO / Yoast / RankMath.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Visaku
  *
  * PASANG: unggah file ini ke  wp-content/mu-plugins/  (buat foldernya bila belum ada). Langsung aktif, tidak perlu diaktifkan.
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 if (defined('VSK_SEO_LOADED')) {
     return;
 }
-define('VSK_SEO_LOADED', '1.0.0');
+define('VSK_SEO_LOADED', '1.1.0');
 
 /* ==========================================================================
  * 1. KONFIGURASI  (ubah di sini; kunci = domain tanpa www)
@@ -29,6 +29,12 @@ function vsk_seo_sites()
             'home_desc'  => 'Jasa pengurusan KITAS, KITAP, visa kerja, RPTKA, MERP, dan legalitas usaha untuk WNA di Indonesia. Proses resmi, biaya transparan, konsultasi gratis via WhatsApp.',
             'service_type' => 'Jasa KITAS, Visa, RPTKA dan Legalitas Usaha untuk WNA',
             'news_lang'  => 'id',
+            'noindex_slugs' => array(
+                'team-members-v2', 'team-single', 'case-studies-*', 'home-version-*', 'onepage-*', 'cyber-security',
+                'cloud-computing', 'strategies', 'analytic-solutions', 'solution', 'analysis-of-security',
+                'social-media-app', 'artificial', 'shop', 'shop-2', 'cart', 'cart-2', 'checkout', 'checkout-2',
+                'my-account', 'my-account-2', 'blog-grid', 'blog-grid-2',
+            ),
             'auto_links' => array(
                 'RPTKA'               => '/izin-tenaga-kerja-asing/',
                 'Exit Permit Only'    => '/exit-permit-only-epo/',
@@ -118,7 +124,7 @@ function vsk_seo_site()
     $h = vsk_seo_host();
     $def = array(
         'lang' => 'id', 'home_title' => '', 'home_desc' => '', 'service_type' => 'Visa and KITAS Services',
-        'news_lang' => 'id', 'auto_links' => array(), 'verify' => array(), 'offtopic_noindex' => false,
+        'news_lang' => 'id', 'auto_links' => array(), 'verify' => array(), 'offtopic_noindex' => false, 'noindex_slugs' => array(),
     );
     if (isset($sites[$h]) && is_array($sites[$h])) {
         return array_merge($def, $sites[$h]);
@@ -142,6 +148,25 @@ function vsk_seo_verify_meta()
         echo '<meta name="msvalidate.01" content="' . esc_attr($s['verify']['bing']) . '">' . "
 ";
     }
+}
+
+/* Halaman sampah/demo (slug cocok daftar situs + bawaan WordPress) */
+function vsk_seo_is_junk($post)
+{
+    if (!is_object($post) || empty($post->post_name)) {
+        return false;
+    }
+    $s   = vsk_seo_site();
+    $pat = array_merge(array('sample-page', 'hello-world'), is_array($s['noindex_slugs']) ? $s['noindex_slugs'] : array());
+    foreach ($pat as $p) {
+        if ($post->post_name === $p) {
+            return true;
+        }
+        if (strpos($p, '*') !== false && function_exists('fnmatch') && fnmatch($p, $post->post_name)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 /* Apakah sebuah artikel relevan dengan topik imigrasi/visa/izin tinggal? */
@@ -358,6 +383,11 @@ function vsk_seo_wp_robots($robots)
         $robots['max-snippet']       = '-1';
         $robots['max-video-preview'] = '-1';
         $site = vsk_seo_site();
+        if (is_singular() && vsk_seo_is_junk(get_post())) {
+            unset($robots['index']);
+            $robots['noindex'] = true;
+            $robots['follow']  = true;
+        }
         if (!empty($site['offtopic_noindex']) && is_singular('post') && !vsk_seo_on_topic(get_post())) {
             unset($robots['index']);
             $robots['noindex'] = true;
@@ -486,7 +516,7 @@ function vsk_seo_daily_run()
  * ========================================================================== */
 function vsk_seo_llms_txt()
 {
-    $cached = get_transient('vsk_seo_llms');
+    $cached = get_transient('vsk_seo_llms_v11');
     if ($cached) {
         return $cached;
     }
@@ -499,7 +529,7 @@ function vsk_seo_llms_txt()
     $out .= "## Halaman penting / Key pages\n";
     $pages = get_posts(array('post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 40, 'orderby' => 'menu_order modified', 'order' => 'ASC'));
     foreach ($pages as $p) {
-        if (preg_match('#/(cart|checkout|my-account|shop|sample-page)/?$#i', get_permalink($p))) {
+        if (vsk_seo_is_junk($p) || preg_match('#/(cart|checkout|my-account|shop|sample-page)/?$#i', get_permalink($p))) {
             continue;
         }
         $out .= '- [' . wp_strip_all_tags($p->post_title) . '](' . get_permalink($p) . ")\n";
@@ -507,13 +537,13 @@ function vsk_seo_llms_txt()
     $out .= "\n## Artikel terbaru / Latest articles\n";
     $posts = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 30));
     foreach ($posts as $p) {
-        if (!empty($s['offtopic_noindex']) && !vsk_seo_on_topic($p)) {
+        if (vsk_seo_is_junk($p) || (!empty($s['offtopic_noindex']) && !vsk_seo_on_topic($p))) {
             continue;
         }
         $out .= '- [' . wp_strip_all_tags($p->post_title) . '](' . get_permalink($p) . ")\n";
     }
     $out .= "\nCatatan: informasi bersifat umum dan dapat berubah; verifikasi ke Ditjen Imigrasi.\n";
-    set_transient('vsk_seo_llms', $out, 12 * HOUR_IN_SECONDS);
+    set_transient('vsk_seo_llms_v11', $out, 12 * HOUR_IN_SECONDS);
     return $out;
 }
 
