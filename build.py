@@ -20,6 +20,19 @@ E = _html.escape
 LANG = "id"; B = ""; PFX = ""; PATH = "index.html"
 
 
+def _asset_ver():
+    h = hashlib.md5()
+    for f in ("css/style.css", "css/vsk.css", "js/main.js"):
+        try:
+            h.update(open(os.path.join(ROOT, f), "rb").read())
+        except OSError:
+            pass
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_ver()
+
+
 def EN():
     return LANG == "en"
 
@@ -300,8 +313,8 @@ def layout(title, desc, body, active="", schema=None):
 <link rel="icon" type="image/png" href="{A("assets/favicon.png")}"><link rel="apple-touch-icon" href="{A("assets/apple-touch-icon.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A("css/style.css")}">
-<link rel="stylesheet" href="{A("css/vsk.css")}">
+<link rel="stylesheet" href="{A("css/style.css") + "?v=" + ASSET_V}">
+<link rel="stylesheet" href="{A("css/vsk.css") + "?v=" + ASSET_V}">
 {sch}</head>
 <body>
 {vsk_header()}
@@ -313,8 +326,8 @@ def layout(title, desc, body, active="", schema=None):
 {vsk_footer()}
 {drawer()}
 <script>window.VISAKU={json.dumps(cfg, ensure_ascii=False)};</script>
-<script src="{A("js/" + idx_js)}"></script>
-<script src="{A("js/main.js")}"></script>
+<script src="{A("js/" + idx_js) + "?v=" + ASSET_V + NEWS_V}"></script>
+<script src="{A("js/main.js") + "?v=" + ASSET_V}"></script>
 <script>document.querySelectorAll('.vsk-yr').forEach(function(e){{e.textContent=new Date().getFullYear()}});</script>
 </body></html>'''
 
@@ -447,6 +460,7 @@ def vsk_footer():
 
 # ----------------------------------------------------------------- NEWS (otomatis dari data/news.json)
 NEWS = NW.load()
+NEWS_V = "-" + "".join(ch for ch in (NEWS.get("updated") or "") if ch.isdigit())
 MONTHS = {"id": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
           "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
 
