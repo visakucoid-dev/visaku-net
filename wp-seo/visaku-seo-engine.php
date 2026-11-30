@@ -56,6 +56,7 @@ function vsk_seo_sites()
             'service_type' => 'Informasi KITAS dan Visa Indonesia',
             'news_lang'  => 'id',
             'auto_links' => array(),
+            'offtopic_noindex' => true,   // artikel di luar topik imigrasi/visa otomatis noindex
         ),
         'visaku.co' => array(
             'lang'       => 'en',
@@ -117,7 +118,7 @@ function vsk_seo_site()
     $h = vsk_seo_host();
     $def = array(
         'lang' => 'id', 'home_title' => '', 'home_desc' => '', 'service_type' => 'Visa and KITAS Services',
-        'news_lang' => 'id', 'auto_links' => array(), 'verify' => array(),
+        'news_lang' => 'id', 'auto_links' => array(), 'verify' => array(), 'offtopic_noindex' => false,
     );
     if (isset($sites[$h]) && is_array($sites[$h])) {
         return array_merge($def, $sites[$h]);
@@ -141,6 +142,21 @@ function vsk_seo_verify_meta()
         echo '<meta name="msvalidate.01" content="' . esc_attr($s['verify']['bing']) . '">' . "
 ";
     }
+}
+
+/* Apakah sebuah artikel relevan dengan topik imigrasi/visa/izin tinggal? */
+function vsk_seo_on_topic($post)
+{
+    if (!is_object($post)) {
+        return true;
+    }
+    $re = '/\b(kitas|kitap|itas|itap|visa|imigrasi|keimigrasian|izin tinggal|rptka|tka|wna|orang asing|paspor|passport|immigration|expat|residence permit|work permit|overstay|merp|deportasi|pt pma)\b/iu';
+    if (preg_match($re, $post->post_title)) {
+        return true;
+    }
+    $text = wp_strip_all_tags($post->post_content);
+    $n = preg_match_all($re, $text, $m);
+    return ($n !== false && $n >= 4);
 }
 
 /* Hentikan semua fungsi ini bila terjadi galat: situs tidak boleh pernah error karena SEO. */
@@ -341,6 +357,12 @@ function vsk_seo_wp_robots($robots)
         $robots['max-image-preview'] = 'large';
         $robots['max-snippet']       = '-1';
         $robots['max-video-preview'] = '-1';
+        $site = vsk_seo_site();
+        if (!empty($site['offtopic_noindex']) && is_singular('post') && !vsk_seo_on_topic(get_post())) {
+            unset($robots['index']);
+            $robots['noindex'] = true;
+            $robots['follow']  = true;
+        }
         if (!empty($c['noindex_archives'])) {
             $thin = is_search() || is_404() || is_attachment() || is_tag() || is_date() || is_author() || (is_paged() && !is_singular());
             if ($thin) {
@@ -387,11 +409,13 @@ function vsk_seo_virtual_files()
     $path = isset($_SERVER['REQUEST_URI']) ? parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
     $path = rtrim((string) $path, '/');
     if ($path === '/' . vsk_seo_indexnow_key() . '.txt') {
+        status_header(200);
         header('Content-Type: text/plain; charset=utf-8');
         echo vsk_seo_indexnow_key();
         exit;
     }
     if ($path === '/llms.txt') {
+        status_header(200);
         header('Content-Type: text/plain; charset=utf-8');
         echo vsk_seo_llms_txt();
         exit;
@@ -475,11 +499,17 @@ function vsk_seo_llms_txt()
     $out .= "## Halaman penting / Key pages\n";
     $pages = get_posts(array('post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 40, 'orderby' => 'menu_order modified', 'order' => 'ASC'));
     foreach ($pages as $p) {
+        if (preg_match('#/(cart|checkout|my-account|shop|sample-page)/?$#i', get_permalink($p))) {
+            continue;
+        }
         $out .= '- [' . wp_strip_all_tags($p->post_title) . '](' . get_permalink($p) . ")\n";
     }
     $out .= "\n## Artikel terbaru / Latest articles\n";
     $posts = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 30));
     foreach ($posts as $p) {
+        if (!empty($s['offtopic_noindex']) && !vsk_seo_on_topic($p)) {
+            continue;
+        }
         $out .= '- [' . wp_strip_all_tags($p->post_title) . '](' . get_permalink($p) . ")\n";
     }
     $out .= "\nCatatan: informasi bersifat umum dan dapat berubah; verifikasi ke Ditjen Imigrasi.\n";
