@@ -302,18 +302,21 @@ def layout(title, desc, body, active="", schema=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{A("css/style.css")}">
+<link rel="stylesheet" href="{A("css/vsk.css")}">
 {sch}</head>
 <body>
+{vsk_header()}
 {header(active)}
 <main id="main">
 {body}
 </main>
 {footer()}
+{vsk_footer()}
 {drawer()}
 <script>window.VISAKU={json.dumps(cfg, ensure_ascii=False)};</script>
 <script src="{A("js/" + idx_js)}"></script>
 <script src="{A("js/main.js")}"></script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();document.querySelectorAll('.vsk-yr').forEach(function(e){{e.textContent=new Date().getFullYear()}});</script>
 </body></html>'''
 
 
@@ -367,6 +370,80 @@ def cmp_table():
     h = "<tr>" + "".join(f"<th>{E(x)}</th>" for x in head) + "</tr>"
     rows = "".join(f"<tr><th>{E(r[0])}</th><td>{E(r[1])}</td><td>{E(r[2])}</td><td>{E(r[3])}</td></tr>" for r in c.COMPARE_ROWS)
     return f'<div class="tbl-wrap rv"><table class="cmp"><thead>{h}</thead><tbody>{rows}</tbody></table></div>'
+
+
+# ----------------------------------------------------------------- BAR VISAKU (header atas & footer bawah)
+def vsk_header():
+    menu = [("https://visaku.id/landing/index.html", "Home", "Home"),
+            ("https://visaku.id/pnbp/app.html", "PNBP", "PNBP"),
+            ("https://visaku.id/visa-luar-negeri/index.html", "Visa luar negeri", "Outbound visa"),
+            ("https://visaku.id/jasa-pendirian-usaha/index.html", "Pendirian Usaha", "Business setup"),
+            ("https://visaku.id/kbli-2025/index.html", "KBLI 2025", "KBLI 2025"),
+            ("https://visaku.id/social/index.html", "Social Event", "Social Event"),
+            ("https://visaku.id/map/index.html", "WNA Map", "WNA Map"),
+            ("https://visaku.id/housing/index.html", "Huni Housing", "Huni Housing")]
+    items = "".join(f'<li><a href="{u}">{tr(a, b)}</a></li>' for u, a, b in menu)
+    return f"""<!-- Header Visaku -->
+<header class="vsk-header">
+  <div class="vsk-bar">
+    <div class="vsk-bar__in">
+      <input type="checkbox" id="vsk-toggle" class="vsk-toggle" aria-label="{tr("Buka menu", "Open menu")}">
+      <label for="vsk-toggle" class="vsk-burger" aria-hidden="true"><i></i></label>
+      <div class="vsk-panel">
+        <div class="vsk-left">
+          <ul class="vsk-list" aria-label="Menu">{items}</ul>
+        </div>
+        <div class="vsk-right">{vsk_domains("vsk-list")}</div>
+      </div>
+    </div>
+  </div>
+</header>"""
+
+
+def vsk_domains(cls):
+    """Daftar domain Visaku. aria-current="page" hanya pada domain situs ini (.net)."""
+    doms = [("https://visaku.id", ".id"), ("https://visaku.co.id", ".co.id"), ("https://visaku.co", ".co"),
+            ("https://visaku.net", ".net"), ("https://visaku.org", ".org"), ("https://visaku.sbs", ".sbs")]
+    cur = ' aria-current="page"'
+    lis = "".join(f'<li><a href="{u}"{cur if l == ".net" else ""}>{l}</a></li>' for u, l in doms)
+    return f'<ul class="{cls}" aria-label="{tr("Domain Visaku", "Visaku domains")}">{lis}</ul>'
+
+
+def vsk_footer():
+    def col(label, aria, links):
+        lis = "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in links)
+        return f'<nav class="vsk-footer__col" aria-label="{aria}"><span class="vsk-footer__label">{label}</span><ul class="vsk-footer__list">{lis}</ul></nav>'
+    layanan = col(tr("Layanan", "Services"), tr("Layanan", "Services"), [
+        ("https://visaku.id/pnbp/app.html", "PNBP"),
+        ("https://visaku.id/visa-luar-negeri/index.html", tr("Visa luar negeri", "Outbound visa")),
+        ("https://visaku.id/jasa-pendirian-usaha/index.html", tr("Pendirian Usaha", "Business setup")),
+        ("https://visaku.id/kbli-2025/index.html", "KBLI 2025")])
+    komunitas = col("Community", "Community", [
+        ("https://visaku.id/social/index.html", "Social Event"), ("https://visaku.id/map/index.html", "WNA Map"),
+        ("https://visaku.id/housing/index.html", "Huni Housing"), ("https://visaku.id/wiki/index.html", "Wiki")])
+    bantuan = col(tr("Bantuan", "Help"), tr("Bantuan", "Help"), [
+        ("https://visaku.id/kitas-affiliate/index.html", "Kitas Affiliate"), ("https://visaku.id/visa-affiliate/index.html", "Visa Affiliate"),
+        ("https://visaku.id/faq/index.html", "FAQ"), ("https://visaku.id/ads/visaku-company-profile-2026.pdf", "Compro")])
+    return f"""<!-- Footer Visaku -->
+<footer class="vsk-footer" role="contentinfo" aria-label="Footer Visaku">
+<div class="vsk-footer__in">
+<div class="vsk-footer__top">
+<div class="vsk-footer__brand">
+<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-white.png")}" alt="VISAKU" width="150" height="43" loading="lazy"></a>
+<p class="vsk-footer__about">{tr("Informasi dan layanan keimigrasian, perizinan, dan pendirian usaha untuk warga negara asing di Indonesia.", "Immigration information and services, permits and business setup for foreign nationals in Indonesia.")}</p>
+</div>
+{layanan}{komunitas}{bantuan}
+</div>
+<div class="vsk-footer__bottom">
+<div>
+<p class="vsk-footer__note">{tr("Acara, berita, dan komunitas dikumpulkan dari sumber yang tertaut di tiap item. Jadwal dan harga bisa berubah, jadi cek tautan sumbernya sebelum datang. Informasi ini bukan nasihat hukum.", "Events, news and community items are gathered from the sources linked on each item. Schedules and prices may change, so check the source link before you go. This information is not legal advice.")}</p>
+<p class="vsk-footer__copy">&copy; <span class="vsk-yr">2026</span> Visaku. {tr("Semua hak dilindungi.", "All rights reserved.")}</p>
+</div>
+{vsk_domains("vsk-footer__list is-inline")}
+<a class="vsk-footer__totop" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false;" aria-label="{tr("Kembali ke atas", "Back to top")}">&uarr; {tr("Ke atas", "Back to top")}</a>
+</div>
+</div>
+</footer>"""
 
 
 # ----------------------------------------------------------------- NEWS (otomatis dari data/news.json)
