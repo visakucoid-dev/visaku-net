@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Visaku SEO Engine (MU)
+ * Plugin Name: Visaku Rank Engine (MU)
  * Description: Lapisan SEO teknis otomatis untuk situs WordPress Visaku (id, co.id, co, org, sbs). Tanpa ubah DNS. Aman bersama AIOSEO / Yoast / RankMath.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Visaku
  *
  * PASANG: unggah file ini ke  wp-content/mu-plugins/  (buat foldernya bila belum ada). Langsung aktif, tidak perlu diaktifkan.
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 if (!defined('VSK_SEO_LOADED')) {
-define('VSK_SEO_LOADED', '1.2.1');
+define('VSK_SEO_LOADED', '1.3.0');
 
 /* ==========================================================================
  * 1. KONFIGURASI  (ubah di sini; kunci = domain tanpa www)
@@ -22,6 +22,7 @@ function vsk_seo_sites()
 {
     return array(
         'visaku.id' => array(
+            'indexnow'   => false,
             'verify'     => array('google' => 'TqAv6EIWh-qe3ZMqkxWIwrmJn3kc_1yHrtdlxAjSXLA'),
             'lang'       => 'id',
             'home_title' => 'Jasa KITAS, Visa & RPTKA Indonesia | Visaku sejak 2009',
@@ -127,6 +128,10 @@ function vsk_seo_site()
     $def = array(
         'lang' => 'id', 'home_title' => '', 'home_desc' => '', 'service_type' => 'Visa and KITAS Services',
         'news_lang' => 'id', 'auto_links' => array(), 'verify' => array(), 'offtopic_noindex' => false, 'noindex_slugs' => array(),
+        'indexnow' => true,    // false = serahkan IndexNow ke AIOSEO / plugin lain
+        'autolinks' => true,   // tautan internal otomatis
+        'auto_news' => true,   // sisipkan kabar KITAS/visa otomatis di akhir beranda
+
     );
     if (isset($sites[$h]) && is_array($sites[$h])) {
         return array_merge($def, $sites[$h]);
@@ -457,6 +462,10 @@ function vsk_seo_virtual_files()
 function vsk_seo_indexnow($urls)
 {
     try {
+        $site = vsk_seo_site();
+        if (empty($site['indexnow'])) {
+            return;
+        }
         $urls = array_values(array_unique(array_filter($urls)));
         if (empty($urls)) {
             return;
@@ -635,7 +644,7 @@ function vsk_seo_auto_links($content)
         }
         $s = vsk_seo_site();
         $map = $s['auto_links'];
-        if (empty($map) || !is_array($map)) {
+        if (empty($s['autolinks']) || empty($map) || !is_array($map)) {
             return $content;
         }
         $self = untrailingslashit(get_permalink());
@@ -691,6 +700,33 @@ function vsk_seo_auto_links($content)
  *    Mengambil daftar kabar KITAS/visa dari visaku.net (diperbarui otomatis tiap 6 jam).
  * ========================================================================== */
 add_shortcode('visaku_news', 'vsk_seo_news_shortcode');
+
+/* Sisipkan blok kabar otomatis di akhir isi halaman beranda (sekali, hanya konten utama halaman statis). */
+add_filter('the_content', 'vsk_seo_auto_news', 40);
+function vsk_seo_auto_news($content)
+{
+    static $done = false;
+    try {
+        if ($done || !is_front_page() || !is_singular()) {
+            return $content;
+        }
+        if (get_the_ID() !== get_queried_object_id()) {
+            return $content;
+        }
+        $s = vsk_seo_site();
+        if (empty($s['auto_news']) || strpos($content, 'vsk-news') !== false) {
+            return $content;
+        }
+        $block = vsk_seo_news_shortcode(array());
+        if ($block === '') {
+            return $content;
+        }
+        $done = true;
+        return $content . "\n" . $block;
+    } catch (\Throwable $e) {
+        return $content;
+    }
+}
 function vsk_seo_news_shortcode($atts)
 {
     try {
