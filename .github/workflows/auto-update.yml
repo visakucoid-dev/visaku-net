@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir _site
           cp -r assets css js en layanan berita _site/
-          cp *.html *.xml *.txt CNAME _site/
+          cp *.html *.xml *.txt *.json CNAME _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1018,6 +1018,9 @@ def main():
     bots = "".join(f"User-agent: {b}\nAllow: /\n" for b in ("GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"))
     write("robots.txt", f"User-agent: *\nAllow: /\n\n{bots}\nSitemap: {SITE}/sitemap.xml\n")
     write("llms.txt", llms_txt())
+    feed = {"updated": NEWS.get("updated"), "items": [
+        {k: i[k] for k in ("t", "s", "d", "u", "l")} for l in ("id", "en") for i in [x for x in NEWS.get("items", []) if x.get("l") == l][:40]]}
+    write("news-feed.json", json.dumps(feed, ensure_ascii=False))
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     os.makedirs(os.path.dirname(LASTMOD_FILE), exist_ok=True)
     json.dump(LASTMOD, open(LASTMOD_FILE, "w", encoding="utf-8"), indent=0)
