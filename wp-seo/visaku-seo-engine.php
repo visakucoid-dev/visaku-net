@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Visaku SEO Engine (MU)
  * Description: Lapisan SEO teknis otomatis untuk situs WordPress Visaku (id, co.id, co, org, sbs). Tanpa ubah DNS. Aman bersama AIOSEO / Yoast / RankMath.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Visaku
  *
  * PASANG: unggah file ini ke  wp-content/mu-plugins/  (buat foldernya bila belum ada). Langsung aktif, tidak perlu diaktifkan.
@@ -12,10 +12,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (defined('VSK_SEO_LOADED')) {
-    return;
-}
-define('VSK_SEO_LOADED', '1.2.0');
+if (!defined('VSK_SEO_LOADED')) {
+define('VSK_SEO_LOADED', '1.2.1');
 
 /* ==========================================================================
  * 1. KONFIGURASI  (ubah di sini; kunci = domain tanpa www)
@@ -733,3 +731,5 @@ function vsk_seo_news_shortcode($atts)
         return '';
     }
 }
+
+} // akhir guard VSK_SEO_LOADED (anti deklarasi ganda)
