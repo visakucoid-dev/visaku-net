@@ -250,7 +250,6 @@ def footer():
       <li><a href="https://www.trustindex.io/reviews/visaku.id-1" target="_blank" rel="noopener">{tr("Ulasan Google", "Google reviews")}</a></li>
     </ul></div>
   </div>
-  <div class="f-bottom"><span>© <span id="yr">2026</span> Visaku. {tr("Seluruh hak dilindungi.", "All rights reserved.")}</span><span>{tr("Informasi di situs ini bersifat edukatif dan dapat berubah mengikuti peraturan keimigrasian terbaru. Bukan nasihat hukum.", "Information on this site is educational and may change with the latest immigration regulations. Not legal advice.")}</span></div>
 </div></footer>
 <a class="wa-float" target="_blank" rel="noopener" href="{wa(msg)}" aria-label="WhatsApp">{ico("chat")}<span>{tr("Chat WhatsApp", "WhatsApp Chat")}</span></a>'''
 
@@ -316,7 +315,7 @@ def layout(title, desc, body, active="", schema=None):
 <script>window.VISAKU={json.dumps(cfg, ensure_ascii=False)};</script>
 <script src="{A("js/" + idx_js)}"></script>
 <script src="{A("js/main.js")}"></script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();document.querySelectorAll('.vsk-yr').forEach(function(e){{e.textContent=new Date().getFullYear()}});</script>
+<script>document.querySelectorAll('.vsk-yr').forEach(function(e){{e.textContent=new Date().getFullYear()}});</script>
 </body></html>'''
 
 
