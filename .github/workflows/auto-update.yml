@@ -1,0 +1,61 @@
+name: Auto update & deploy visaku.net
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"      # otomatis setiap 6 jam
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil berita & kebijakan terbaru
+        run: python update_news.py
+      - name: Bangun situs (HTML, sitemap, RSS, llms.txt)
+        run: python build.py
+      - name: Simpan data terbaru ke repo
+        run: |
+          git config user.name "visaku-bot"
+          git config user.email "bot@visaku.net"
+          git add -A data
+          git diff --cached --quiet || (git commit -m "chore: auto-update news [skip ci]" && git push)
+      - name: Siapkan folder publikasi
+        run: |
+          mkdir _site
+          cp -r assets css js en layanan berita _site/
+          cp *.html *.xml *.txt CNAME _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ping IndexNow (Bing/Yandex) untuk halaman yang berubah
+        run: python seo_ping.py

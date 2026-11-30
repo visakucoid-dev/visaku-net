@@ -1,0 +1,414 @@
+{
+"index.html": {
+"h": "7209cf8018dae954d929d85265e0980c",
+"d": "2026-12-01"
+},
+"layanan/index.html": {
+"h": "14f0ffd24b90fbade7935f7827fb78fa",
+"d": "2026-12-01"
+},
+"panduan.html": {
+"h": "aa41a4d06fa6ef5e5c76774ce7a92394",
+"d": "2026-12-01"
+},
+"faq.html": {
+"h": "3a1390a7f6b789d20b5b83f79082cdc5",
+"d": "2026-12-01"
+},
+"tentang.html": {
+"h": "7a3653d0212911fa60453d8690e0db2d",
+"d": "2026-12-01"
+},
+"kontak.html": {
+"h": "2b718529739a8632d5c62fceeb11f6f7",
+"d": "2026-12-01"
+},
+"berita/index.html": {
+"h": "398f2f7722f88a7d8c5ebbf4290f8b6c",
+"d": "2026-12-01"
+},
+"layanan/itas-kerja-312.html": {
+"h": "1e8ced5bea81a73c53edf9d70424faeb",
+"d": "2026-12-01"
+},
+"layanan/itas-investor.html": {
+"h": "3fc6788aefb137aa791a792c3aa23255",
+"d": "2026-12-01"
+},
+"layanan/itas-penyatuan-keluarga-317.html": {
+"h": "31c61f6cbfdbb31c285c1cf216c0f4fc",
+"d": "2026-12-01"
+},
+"layanan/itas-lansia.html": {
+"h": "b5398f8f9c8e51a0476161766bc5bc0a",
+"d": "2026-12-01"
+},
+"layanan/itas-pelajar.html": {
+"h": "c0ad3532064f4cb6b9fbe6a3cb999fd4",
+"d": "2026-12-01"
+},
+"layanan/itas-repatriasi-318.html": {
+"h": "f72a097f2c72626d1569a98f7e2c4870",
+"d": "2026-12-01"
+},
+"layanan/itas-pelatihan-penelitian.html": {
+"h": "364b45e80a525413809ba41c1c35c4dd",
+"d": "2026-12-01"
+},
+"layanan/itas-remote-worker.html": {
+"h": "b63554968cfa593a2b58de2ac4714347",
+"d": "2026-12-01"
+},
+"layanan/itas-second-home.html": {
+"h": "8e033e179d876014c8dea7fcdd3d4874",
+"d": "2026-12-01"
+},
+"layanan/golden-visa.html": {
+"h": "8b3aa64b6628ad35e31be1982035bdab",
+"d": "2026-12-01"
+},
+"layanan/perpanjangan-itas.html": {
+"h": "ed688e63cc1d8de15a1cae146a4a1e4e",
+"d": "2026-12-01"
+},
+"layanan/alih-status-izin-tinggal.html": {
+"h": "b076f3e0ff9f3f0b706b7a5f31806d74",
+"d": "2026-12-01"
+},
+"layanan/kitap.html": {
+"h": "ecb222f0dc3ed13639deadcbe374e694",
+"d": "2026-12-01"
+},
+"layanan/penggantian-kartu-itas.html": {
+"h": "1aa1000b7cb2ab096fa3aa39b296c25b",
+"d": "2026-12-01"
+},
+"layanan/pindah-sponsor.html": {
+"h": "b2304f730bc806a33645f8722a2e35eb",
+"d": "2026-12-01"
+},
+"layanan/visa-on-arrival.html": {
+"h": "6cc2959c403282320f23bf0c73b40c9d",
+"d": "2026-12-01"
+},
+"layanan/visa-kunjungan-211.html": {
+"h": "0155c25816089aa4a9a01d6bbe4afa15",
+"d": "2026-12-01"
+},
+"layanan/visa-bisnis-c2.html": {
+"h": "a8e7e347a7b689bd64fd75eb09f9cd41",
+"d": "2026-12-01"
+},
+"layanan/visa-multiple-212.html": {
+"h": "22ffe4ffe1b5dcb19cc19a38d6d4f308",
+"d": "2026-12-01"
+},
+"layanan/perpanjangan-visa-kunjungan.html": {
+"h": "b547623c91ea99a40baacd56998f2e0c",
+"d": "2026-12-01"
+},
+"layanan/rptka.html": {
+"h": "0de3fc790f1b537cc59e56449c29f639",
+"d": "2026-12-01"
+},
+"layanan/notifikasi-dkp-tka.html": {
+"h": "996c2d79bfba43f43bb187776d12641f",
+"d": "2026-12-01"
+},
+"layanan/perpanjangan-rptka.html": {
+"h": "1a072ea08a5f7443340caa0915d25ecd",
+"d": "2026-12-01"
+},
+"layanan/kepatuhan-tka.html": {
+"h": "0dbc0342845aa89acd11606c3ef49dc9",
+"d": "2026-12-01"
+},
+"layanan/merp.html": {
+"h": "b0a67027ce6ef410f7046b0224fcecba",
+"d": "2026-12-01"
+},
+"layanan/erp.html": {
+"h": "146dbe0ec54988b44d28b065c3732faf",
+"d": "2026-12-01"
+},
+"layanan/epo.html": {
+"h": "682eb46f94bf5989255d712ac83d1e3c",
+"d": "2026-12-01"
+},
+"layanan/service-visa-embassy.html": {
+"h": "851a7c3bce547520e78cd79ca1c7cade",
+"d": "2026-12-01"
+},
+"layanan/dokumen-lainnya.html": {
+"h": "6141db8226901f02d579878e21be6469",
+"d": "2026-12-01"
+},
+"layanan/stm-police-record.html": {
+"h": "523a394d8510d219b521f0718e3c520f",
+"d": "2026-12-01"
+},
+"layanan/sktt.html": {
+"h": "004baae86279ec4394eed0ac2d2426fa",
+"d": "2026-12-01"
+},
+"layanan/lakeb.html": {
+"h": "2df8a914fa479d3316d107b651e3b0ba",
+"d": "2026-12-01"
+},
+"layanan/skld.html": {
+"h": "846b52c02026bce84cd70bbe3d2fc156",
+"d": "2026-12-01"
+},
+"layanan/pelaporan-kelahiran.html": {
+"h": "9f72fff397f20f65f763ab1f870ad8b3",
+"d": "2026-12-01"
+},
+"layanan/perkawinan-campur.html": {
+"h": "d90d57351e8896d2f84aa0d5fe1ea850",
+"d": "2026-12-01"
+},
+"layanan/naturalisasi.html": {
+"h": "b96a08ee4bdb8ea6d5592030a18a9d66",
+"d": "2026-12-01"
+},
+"layanan/pt-pma.html": {
+"h": "906886aeadd6657a0a2bff6534c8dd74",
+"d": "2026-12-01"
+},
+"layanan/pt-lokal.html": {
+"h": "41c149b76e53f3b2a5a5e59423c5ac98",
+"d": "2026-12-01"
+},
+"layanan/pt-perorangan.html": {
+"h": "fa7f4f1661ec6bf6523136d5ad6c8c15",
+"d": "2026-12-01"
+},
+"layanan/cv-firma.html": {
+"h": "66ad0b80cb1d98daa934a56afa32e873",
+"d": "2026-12-01"
+},
+"layanan/yayasan-perkumpulan.html": {
+"h": "9b56f856b72ed6689ac313ab282c4a18",
+"d": "2026-12-01"
+},
+"layanan/perizinan-nib-kbli.html": {
+"h": "26cbf1ed9f98188103b09b1f6e193d60",
+"d": "2026-12-01"
+},
+"layanan/properti-wna.html": {
+"h": "bea2c465a121683ad8a03dbb37cabed8",
+"d": "2026-12-01"
+},
+"layanan/visa-luar-negeri.html": {
+"h": "afb2ee0a17d88f62784c9e5b57652bba",
+"d": "2026-12-01"
+},
+"404.html": {
+"h": "c7af445394758aefe143678565dae3ce",
+"d": "2026-12-01"
+},
+"en/index.html": {
+"h": "8ceac37fa2f847a768068abc971f9a3c",
+"d": "2026-12-01"
+},
+"en/layanan/index.html": {
+"h": "0fe607042735fe75fad4e960e7e491ca",
+"d": "2026-12-01"
+},
+"en/panduan.html": {
+"h": "d2c032636ee2c74aca47018b67a43fcf",
+"d": "2026-12-01"
+},
+"en/faq.html": {
+"h": "777515d2770308938669ad5779aba2ef",
+"d": "2026-12-01"
+},
+"en/tentang.html": {
+"h": "cfbcb3366a96b1bbf11632dbb2928ee0",
+"d": "2026-12-01"
+},
+"en/kontak.html": {
+"h": "96bcbc847b09256f2de17ef2e0705ac3",
+"d": "2026-12-01"
+},
+"en/berita/index.html": {
+"h": "d6ff6b6e53ced87eb70a88cd720f866b",
+"d": "2026-12-01"
+},
+"en/layanan/itas-kerja-312.html": {
+"h": "6a2fc795cdf96e2ae8209417e9c8a53c",
+"d": "2026-12-01"
+},
+"en/layanan/itas-investor.html": {
+"h": "457556acffca0c0184d1ffea0e275d78",
+"d": "2026-12-01"
+},
+"en/layanan/itas-penyatuan-keluarga-317.html": {
+"h": "3a5d3483bbe63f735d8d28799c55c1e5",
+"d": "2026-12-01"
+},
+"en/layanan/itas-lansia.html": {
+"h": "36d0fa85c339dc4544210011f34d61e8",
+"d": "2026-12-01"
+},
+"en/layanan/itas-pelajar.html": {
+"h": "5936ef4e7b0d2d245f264d8a6d3a9fbd",
+"d": "2026-12-01"
+},
+"en/layanan/itas-repatriasi-318.html": {
+"h": "fe510ec772a892b2f3370429316d6bf5",
+"d": "2026-12-01"
+},
+"en/layanan/itas-pelatihan-penelitian.html": {
+"h": "0fbff3ace13f4a92c752ab5ab282af74",
+"d": "2026-12-01"
+},
+"en/layanan/itas-remote-worker.html": {
+"h": "81f3f325d88adfcb577763f13565f8d5",
+"d": "2026-12-01"
+},
+"en/layanan/itas-second-home.html": {
+"h": "2a0c9ef35dfb45448b61efbc3be70a88",
+"d": "2026-12-01"
+},
+"en/layanan/golden-visa.html": {
+"h": "e8f5f88dc76607a36be631d19153f25d",
+"d": "2026-12-01"
+},
+"en/layanan/perpanjangan-itas.html": {
+"h": "9512e1448361ea187e667f7a1211341e",
+"d": "2026-12-01"
+},
+"en/layanan/alih-status-izin-tinggal.html": {
+"h": "de22551872204950266ba36bb12a4f25",
+"d": "2026-12-01"
+},
+"en/layanan/kitap.html": {
+"h": "3baddeb62c1208bfcd122e9ce2945362",
+"d": "2026-12-01"
+},
+"en/layanan/penggantian-kartu-itas.html": {
+"h": "5f8e952a009cf4903acda69ea904478c",
+"d": "2026-12-01"
+},
+"en/layanan/pindah-sponsor.html": {
+"h": "1ed20d6ec70382119fe00f2171638d71",
+"d": "2026-12-01"
+},
+"en/layanan/visa-on-arrival.html": {
+"h": "5b56ea9b7a8d4e10e57a957d5c8fd18a",
+"d": "2026-12-01"
+},
+"en/layanan/visa-kunjungan-211.html": {
+"h": "22e33b2e5c4ebcc00001ec2ba20fc452",
+"d": "2026-12-01"
+},
+"en/layanan/visa-bisnis-c2.html": {
+"h": "cd8cfab07ae9754cf3ce7b17b1048d8f",
+"d": "2026-12-01"
+},
+"en/layanan/visa-multiple-212.html": {
+"h": "af5b9b40aaa96818d911cbd496969c2d",
+"d": "2026-12-01"
+},
+"en/layanan/perpanjangan-visa-kunjungan.html": {
+"h": "cd3bf1276ea619330a4d8734125361ab",
+"d": "2026-12-01"
+},
+"en/layanan/rptka.html": {
+"h": "7b880a94c13ebbae107df7bf116093b1",
+"d": "2026-12-01"
+},
+"en/layanan/notifikasi-dkp-tka.html": {
+"h": "6311aed12516604f146c876286e9084f",
+"d": "2026-12-01"
+},
+"en/layanan/perpanjangan-rptka.html": {
+"h": "bf8b558b12a920c747540176ad817e79",
+"d": "2026-12-01"
+},
+"en/layanan/kepatuhan-tka.html": {
+"h": "df1ffde990639ce041e51ce77382bd55",
+"d": "2026-12-01"
+},
+"en/layanan/merp.html": {
+"h": "ff4666b06cdc737a942c5df37bbbd00e",
+"d": "2026-12-01"
+},
+"en/layanan/erp.html": {
+"h": "3476ed2f73444f84879c6a2344e885ae",
+"d": "2026-12-01"
+},
+"en/layanan/epo.html": {
+"h": "8ded2ecd81997ae36d7fdaf26e4b8675",
+"d": "2026-12-01"
+},
+"en/layanan/service-visa-embassy.html": {
+"h": "99fb84881b3eb61dd8a30a72f1aedd8d",
+"d": "2026-12-01"
+},
+"en/layanan/dokumen-lainnya.html": {
+"h": "ac81beb99a88a36970997a7bdcb18e21",
+"d": "2026-12-01"
+},
+"en/layanan/stm-police-record.html": {
+"h": "2a7ad64699debacfcb31993ed614e1f7",
+"d": "2026-12-01"
+},
+"en/layanan/sktt.html": {
+"h": "b4cc1bd3daaaa9da5e39083d118ee6dc",
+"d": "2026-12-01"
+},
+"en/layanan/lakeb.html": {
+"h": "d426e89c9505e42e1bb0660b918bae76",
+"d": "2026-12-01"
+},
+"en/layanan/skld.html": {
+"h": "58fe3284cd2405a40bb632af8adbcc44",
+"d": "2026-12-01"
+},
+"en/layanan/pelaporan-kelahiran.html": {
+"h": "16662688a1eac917ca8707648892a105",
+"d": "2026-12-01"
+},
+"en/layanan/perkawinan-campur.html": {
+"h": "b40748058c68764667665e6294f34152",
+"d": "2026-12-01"
+},
+"en/layanan/naturalisasi.html": {
+"h": "35c92efc485fbcbb7534b0b66b32ded3",
+"d": "2026-12-01"
+},
+"en/layanan/pt-pma.html": {
+"h": "cc1f0b95b327b8dbc2a1dea4bc5666d4",
+"d": "2026-12-01"
+},
+"en/layanan/pt-lokal.html": {
+"h": "e7f4e19eeb54ba4e9138658f688c9395",
+"d": "2026-12-01"
+},
+"en/layanan/pt-perorangan.html": {
+"h": "df496a370be529c2d5b919530023d832",
+"d": "2026-12-01"
+},
+"en/layanan/cv-firma.html": {
+"h": "3e6ddec8aff44f3d97b3c7bdcd227aa9",
+"d": "2026-12-01"
+},
+"en/layanan/yayasan-perkumpulan.html": {
+"h": "a0cadf9f4e11c4b2ae92bea97f10243c",
+"d": "2026-12-01"
+},
+"en/layanan/perizinan-nib-kbli.html": {
+"h": "a5b3f645642f1afe3e55fd002318065d",
+"d": "2026-12-01"
+},
+"en/layanan/properti-wna.html": {
+"h": "c7238d83729771c858abada679cf4333",
+"d": "2026-12-01"
+},
+"en/layanan/visa-luar-negeri.html": {
+"h": "6c12e88ccc95965f0bc30d6f689872b3",
+"d": "2026-12-01"
+}
+}
