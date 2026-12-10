@@ -1,6 +1,37 @@
 {
- "updated": "2026-12-10 02:15 UTC",
+ "updated": "2026-12-10 08:40 UTC",
  "items": [
+  {
+   "t": "Terjerat Pelanggaran Izin Tinggal, 78 WNA Dideportasi Imigrasi Tanjung Perak, 58 Orang Overstay",
+   "s": "Kabar Jawa Timur",
+   "d": "2026-12-10",
+   "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNV3N5NUlST0R0U21HVUU2SDdubkE2WExobjUxNkwtdThHNG42Yl9fX1o4X1lDWmFDbkU4MXFGU3lWbTltLTJDZXdsSVJRQVEzaFNPVU55QjlhYU5TMUdVanExMDN4X3VOUmNlS00xVVlXNllnZkpxeGVuTDVpNVVYRU1haXRtU1VLaENGQ0JMRGxETzQ0b2s3ei1ZYjBvNWJPeUhoYmJuT0pxeGIxNmtZVEFqTHFSQnB3OVZNNkhhMzdUdnNlb2tTYw?oc=5",
+   "l": "id",
+   "tp": [
+    "overstay",
+    "imigrasi"
+   ]
+  },
+  {
+   "t": "Kanim Malang Perkuat Pemantauan Status Anak Berkewarganegaraan Ganda melalui Rakor dan Peluncuran SADAR-ABG",
+   "s": "Kantor Imigrasi Malang",
+   "d": "2026-12-10",
+   "u": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQT25iVXg3VGx3STQta29DUVlsZEFPemhZYkJJWDhTSjNuYXBrYXVhUjAzV1BQaTN3aDJzSFk5cUszV21iREFHY1R3Q3pQaDUtbjM3MjdTTkgtS3NURG1IQng5dDhQckdZaXlZS2J2Vjd4YjBqZm5DRTkxMTZoQzQzNGlKVTY2Mjh1NGxnQTVuNGRFQ1I3aEJ4NjdCTjg4UjhaV09kS1VvY2NWRjlvQkYwZ202T3FnY2pnalk5QkhaeTc3ekhhcmRLQlZROFNXZWtPT3k4eHpSWEl6OFZJZG9lckdURUtzQUxtcEljRw?oc=5",
+   "l": "id",
+   "tp": [
+    "warga"
+   ]
+  },
+  {
+   "t": "Bebas Visa Korea Selatan untuk Wisatawan Grup Diperpanjang hingga Desember 2027",
+   "s": "Kompas.com",
+   "d": "2026-12-10",
+   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPN0RETko3U0pyZG5nQzczb3RmZkViYWhOU2VEX0IxZFNHTlZqV2hKOGlmSmpQYktsS1VTNUhROFM4Zl9YcU91ZjMyTUN6UGtRUWI3eGR1YzBKU2xPRFdZdG1vM0tRVGQwZk9NaUtnb3pWXzk0RGlyX1ZPLTZBYjlBZmdNcVhhVm1NQ3pDWDlDUW9HeVFLeGJGLVlrZExDcnUyM3RxQ1ljNGdKQ09VakhtYmF5eURIZGFvREUwQjBDOVRJMW94?oc=5",
+   "l": "id",
+   "tp": [
+    "voa"
+   ]
+  },
   {
    "t": "Kemnaker Perketat Pengawasan Layanan Penggunaan Tenaga Kerja Asing",
    "s": "Media Nikel Indonesia",
@@ -63,16 +94,6 @@
    ]
   },
   {
-   "t": "Imigrasi Bandar Lampung Libatkan 92 Stakeholder Awasi Keberadaan WNA Lewat Sipora",
-   "s": "VoxLampung",
-   "d": "2026-12-08",
-   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNVpMWXRJSHhRWWRDdE1wWFFpV3hnQXBwcEcwemJIRi11QldrZGJ6Y1ZNQThITHpPSW9kLUxVWUNidmlGX25tMmEtdmNYanl6THRweXRwZnYzRUVsb1BWaHNTWVFyc095NEQyaHNfRC1BNzJ3RG9MaXpCb0I0ajAyWXRGWnlqcmY3X1BPU0hLWjltdzRrVm5GNnl3Vi12WklMSm5fZnhqcmRTRE5RcTBRSk9EUFBvQ2s?oc=5",
-   "l": "id",
-   "tp": [
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Imigrasi proses deportasi WNA asal Singapura",
    "s": "ANTARA News Lampung",
    "d": "2026-12-08",
@@ -91,6 +112,16 @@
    "l": "id",
    "tp": [
     "overstay"
+   ]
+  },
+  {
+   "t": "Imigrasi Bandar Lampung Libatkan 92 Stakeholder Awasi Keberadaan WNA Lewat Sipora",
+   "s": "VoxLampung",
+   "d": "2026-12-08",
+   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNVpMWXRJSHhRWWRDdE1wWFFpV3hnQXBwcEcwemJIRi11QldrZGJ6Y1ZNQThITHpPSW9kLUxVWUNidmlGX25tMmEtdmNYanl6THRweXRwZnYzRUVsb1BWaHNTWVFyc095NEQyaHNfRC1BNzJ3RG9MaXpCb0I0ajAyWXRGWnlqcmY3X1BPU0hLWjltdzRrVm5GNnl3Vi12WklMSm5fZnhqcmRTRE5RcTBRSk9EUFBvQ2s?oc=5",
+   "l": "id",
+   "tp": [
+    "imigrasi"
    ]
   },
   {
@@ -216,6 +247,17 @@
    ]
   },
   {
+   "t": "Imigrasi Cilacap Jemput Bola, WNA Lansia hingga TKA Bisa Urus Biometrik di Lokasi",
+   "s": "Cilacap Update",
+   "d": "2026-12-07",
+   "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUS15TldfM2hsQV84eEpfMFhJXzBZWmRDRlFiUFh5cDRrNmRVbC1uTnNLb0F3T2xOQUxLM0lleEJNTjVydTZ2U3dKMDN3SEFlVG5TUURrZElENDNSczVfdFREU0VoQ3hVaTBMbWFHN0k4YmhnOHJ0bkNYODVZZVRVbjdPbTFDb1FwMVpiZGllQjlIc0syUGktZkh0UllLbEFQQURILTRSQThvbS1PVS10ZENUU0F0c0ZqYlFqS21mTmFVTkRDcXNNX1ZJTWY5YXJWWnV6bg?oc=5",
+   "l": "id",
+   "tp": [
+    "tka",
+    "imigrasi"
+   ]
+  },
+  {
    "t": "China Perpanjang Bebas Visa untuk 49 Negara, Ada Indonesia?",
    "s": "IDN Times",
    "d": "2026-12-07",
@@ -266,16 +308,6 @@
    ]
   },
   {
-   "t": "Pemkab Bone Bolango – Imigrasi Sinergi Kawal WNA dan Iklim Investasi",
-   "s": "Berita Bone Bolango",
-   "d": "2026-12-07",
-   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZGdaOU5jWFRNZVlTeXVTbmRwWnozN1R4dzNBTHZmQ3hpTFJfczQxaXBsc0NuZEl5RXpSaGEzbzVja0otSUdHcDd5RnZCdFFIQ1A2OS1ORWFiN2JMNGxwdVhfeUlfeW5ZLUpMWGNlaVpJWWJkZUFnQmRnQV83UHNtZnlWMG93Z0ZuZV91Vl90THlCeGpNTlVGVXJFaTdWQmh3UUpkNEp3?oc=5",
-   "l": "id",
-   "tp": [
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Philippine tour groups eligible for visa-free entry to Korea from 2027",
    "s": "The Korea Times",
    "d": "2026-12-07",
@@ -316,13 +348,12 @@
    ]
   },
   {
-   "t": "Imigrasi Cilacap Jemput Bola, WNA Lansia hingga TKA Bisa Urus Biometrik di Lokasi",
-   "s": "Cilacap Update",
+   "t": "Pemkab Bone Bolango – Imigrasi Sinergi Kawal WNA dan Iklim Investasi",
+   "s": "Berita Bone Bolango",
    "d": "2026-12-07",
-   "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUS15TldfM2hsQV84eEpfMFhJXzBZWmRDRlFiUFh5cDRrNmRVbC1uTnNLb0F3T2xOQUxLM0lleEJNTjVydTZ2U3dKMDN3SEFlVG5TUURrZElENDNSczVfdFREU0VoQ3hVaTBMbWFHN0k4YmhnOHJ0bkNYODVZZVRVbjdPbTFDb1FwMVpiZGllQjlIc0syUGktZkh0UllLbEFQQURILTRSQThvbS1PVS10ZENUU0F0c0ZqYlFqS21mTmFVTkRDcXNNX1ZJTWY5YXJWWnV6bg?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZGdaOU5jWFRNZVlTeXVTbmRwWnozN1R4dzNBTHZmQ3hpTFJfczQxaXBsc0NuZEl5RXpSaGEzbzVja0otSUdHcDd5RnZCdFFIQ1A2OS1ORWFiN2JMNGxwdVhfeUlfeW5ZLUpMWGNlaVpJWWJkZUFnQmRnQV83UHNtZnlWMG93Z0ZuZV91Vl90THlCeGpNTlVGVXJFaTdWQmh3UUpkNEp3?oc=5",
    "l": "id",
    "tp": [
-    "tka",
     "imigrasi"
    ]
   },
@@ -438,6 +469,18 @@
    ]
   },
   {
+   "t": "Salahgunakan Visa Kunjungan untuk Bisnis dan Mengajar, WNA Jerman Dideportasi Imigrasi Makassar",
+   "s": "Rakyat Sulsel",
+   "d": "2026-12-04",
+   "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUW5ZMnRwcVlHLURlYW9LRFZTN2lUdW5FZ3loYkJDOEIyd0VyeldyRHNIQnplNVZJNVhjMDZuY0l1VURMNWFKRkMwRzVvZlRVbGFOVDFvTVlXaXVSMUl0alhnY2tSbFl1bkkxZ2kza0ZaZ1czVEFJcE40SGJmOGY2NXg0WlZyTkxuQW9sMnN0ajAtUkx2V2lKSEdHa3VNZzg0MVZMd0M0bUtLazByMUJSUGx0eXYxTzJOTHFiQnhkZFlLaWJ4RTltZ282LS15WjFZZkJONEpn?oc=5",
+   "l": "id",
+   "tp": [
+    "voa",
+    "overstay",
+    "imigrasi"
+   ]
+  },
+  {
    "t": "Cerita Agen Imigrasi Bayar Uang Loket agar Izin Tinggal WNA Cepat Selesai",
    "s": "شبكة تواصل الإخبارية",
    "d": "2026-12-04",
@@ -488,15 +531,13 @@
    ]
   },
   {
-   "t": "Salahgunakan Visa Kunjungan untuk Bisnis dan Mengajar, WNA Jerman Dideportasi Imigrasi Makassar",
-   "s": "Rakyat Sulsel",
+   "t": "India makes 30-day tourist e-visas free for all 11 ASEAN countries",
+   "s": "VisasNews",
    "d": "2026-12-04",
-   "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUW5ZMnRwcVlHLURlYW9LRFZTN2lUdW5FZ3loYkJDOEIyd0VyeldyRHNIQnplNVZJNVhjMDZuY0l1VURMNWFKRkMwRzVvZlRVbGFOVDFvTVlXaXVSMUl0alhnY2tSbFl1bkkxZ2kza0ZaZ1czVEFJcE40SGJmOGY2NXg0WlZyTkxuQW9sMnN0ajAtUkx2V2lKSEdHa3VNZzg0MVZMd0M0bUtLazByMUJSUGx0eXYxTzJOTHFiQnhkZFlLaWJ4RTltZ282LS15WjFZZkJONEpn?oc=5",
-   "l": "id",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNeWVBNTVrcENCZ2N6N1RkNzlua2hUQmFaOEx6dFoyVlRBOXdOUlo2NmVtdHFDZVFSVS16TlplUHRQc09WSXdIVklJTDRLd3hoVXU4NGNQX2FMUzVqRV80NDBJMExDZHF0UkpCTWRSNzFCRUhoc09oYWRodU5EaFIySHBiXzkyNEd5SmNPcktrNGVranhYYm1v?oc=5",
+   "l": "en",
    "tp": [
-    "voa",
-    "overstay",
-    "imigrasi"
+    "voa"
    ]
   },
   {
@@ -1264,7 +1305,7 @@
    "t": "Silmy Karim Klaim Hapus Ancaman \"Overstay\" bagi WNA yang Urus Izin Tinggal",
    "s": "Kompas.com",
    "d": "2026-11-26",
-   "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWGtjVHVFekpmRkt3WUNnSERSODk2V0E1enl0V3ZFcWNHblh0eVZNTW5USjJxQVRQeHExRDFYak0zYVQwemE0dDZzUnRhT1V2dVF3emJ3dVdHdmlGeDAwQ2tndVVSUXhYRkxVaDdSdG4xYTBDUGxsNGNycERvODExLWpORGJVQVp3WXBjZjZzQ2NMbHJ2UjJncC12ZnIzUFdRbEJPSkVFdTVyNHAzV3FPSXNrVmdMb180Yy16QUpXQWh3VE8tOGp6UGNXMzRSQnM?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOT1JBcHgzZDRqTGVQV2lvWjVVTVd3aW1RdWtvZU50YUcyaFk3UlVyNXp2bE1lRkQzeGI2Z0t6VTV1QlhsYUN6d2Q1N0tpRWgxbHFVZm0tLWlqZEs0RnRTaUJUQ2swQjlEaW1IMHhrWDZCWERTel8zajYzd1ZBMklDaE11Wm5KY1A4REVpLTl5Wi1veW9UMkRFUWNzaHJlQjZoQldSa1A4YmF5U090dXhQbTkwSkU5X0NoUUpLWVctMjRObWM?oc=5",
    "l": "id",
    "tp": [
     "overstay"
@@ -1356,6 +1397,16 @@
    "s": "Mcwnews.com",
    "d": "2026-11-26",
    "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYTNmLW5iWDVBd3FLZm4yWDl4RUFfWC1zVjNQNkRDeVpUMVM1cXhHY1BPcGR1Q2NNeGViR0gxM09ENjhEU0E2SWU2OWlHLTZ2aVljQjVPUEZlYjV4VGdyVHlIZm81UTVkNXVMSUpGd0lDZ25DWkNPTDZUSXVZVW1rYmtyTEE5djBlMUwwU01LVF9vNmJFQmc?oc=5",
+   "l": "id",
+   "tp": [
+    "imigrasi"
+   ]
+  },
+  {
+   "t": "ASN Imigrasi Bantah Terima Perintah Tahan Izin Tinggal WNA",
+   "s": "Peradaban.id",
+   "d": "2026-11-25",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82LW5yRnE3aTU4VW5EYWFpMUpDbWVJbTJuRmlHSGoxZVZhYkFRU2VmcFIyZXhjMVEzNkI2YUxfcDUwLUp6UVF4UmJjd0FpdGlVOWNjS3dSbERQb1I5dVhSZXRyX2RLSl9Cc19UXw?oc=5",
    "l": "id",
    "tp": [
     "imigrasi"
@@ -1565,16 +1616,6 @@
    ]
   },
   {
-   "t": "Sidang Kasus Silmy Karim, ASN Imigrasi Bantah Diperintah Tahan Persetujuan Izin Tinggal",
-   "s": "Kompas.com",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPb2JSdHgtaXpGZGpiS18zMUkzVTBZWFd1Y2tTeUtERm9nWmNaM2NFQUk3XzI1UnN0cEZmRTJ2QXJKbTgzczgwRFhzVmwwQzM3LUpPeFdtV3NHTENjSTZqZjFyeXFZUDhYcE43aHliQ1Y2U2lOQUZHS0RIWDZ6OGNIQ2R1WVVkOF9SOWRza1V5ZG5ScndSUW5URWdOMW00TV90STVIZ3YyZUR0SmxhME1BbGtjbDQxT2dDQVlTTTRpRmVfOUlB?oc=5",
-   "l": "id",
-   "tp": [
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Imigrasi Sumut tindak 271 WNA langgar administrasi keimigrasian",
    "s": "ANTARA News Sumatera Utara",
    "d": "2026-11-24",
@@ -1592,50 +1633,6 @@
    "l": "id",
    "tp": [
     "overstay"
-   ]
-  },
-  {
-   "t": "Pengawasan TKA di Proyek Smelter Sanggau Jadi Sorotan, Imigrasi Ungkap 18 Deportasi",
-   "s": "faktakalbar",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZldWaTVzTkZ5QjZWWUZCeXJhdFlJTkhhRk5FMmRrajVYWlQ1cU9wXzNHZmFuQm9CdloybWo4Mzc3ZVJNaThUa1cyTlVLWXozbUhrY1B5Wm5aeXhMNWpMQzNHRDJlUURmMEJzYUZfOFpCc012UDItd3hWM3JVdHZnVl9Vc3RIRm9iZkxrR05hY2hWYlh0a2hpaldWNkZmVWR3NkNpRWQydGZqZjRYVE9VanRn?oc=5",
-   "l": "id",
-   "tp": [
-    "tka",
-    "overstay",
-    "imigrasi"
-   ]
-  },
-  {
-   "t": "5 Negara Bebas Visa untuk WNI yang Bisa Jadi Pilihan Libur Akhir Tahun",
-   "s": "gadget.qoo10.co.id",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSTJuYVZ0QlNfS3hhd01xWjBYLWc3UWlmYnZNcjhpMDRhOWtyMVhGQWNzb0FpbmVlNmxQR2VOM1N5emZEMks0Ymp4ZDBLUEpVSzAzeWxnU1phVmJYbURsRGhBZkEwNFdSc3RnUURxVVRFNHdTaldtUDJXMzJzb3lJbUctSkdxVW1LeksxdnF3?oc=5",
-   "l": "id",
-   "tp": [
-    "voa"
-   ]
-  },
-  {
-   "t": "Denpasar Immigration Deports Five Foreign Nationals, Including Alleged Illegal Tattoo Studio Operators and Overstayers",
-   "s": "Indonesia Expat",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOc2gxSzVvakVvX21IZmlsWW43anQxZ2RhM0dtaXhOZEdUM1Ewd2l0eENwd0lpaW93Y3pzZjZLWWlmUm14YjVxckp4TW5Hd0VYcUc0cEZRMHlLTnVCeFhzTE93Z284bTVmU0dNMmh6U2ZuOGxLRXdRckdEUnZTWFZmckpNMEloSVd5b1dka0lLU0FzR041d2VQNDJkZGJFMUlGRG8wd0lDNV9hRXR4S0p5RmlaZ0dHaTBqS0ltUDdQYm5pSU1zQkd4U3Y4ZHo2WDd2MXF1UEhlTlp6dkZudlFRdEotaw?oc=5",
-   "l": "en",
-   "tp": [
-    "overstay",
-    "imigrasi"
-   ]
-  },
-  {
-   "t": "Bali Immigration Authorities Deport Five Foreigners Over Visa Violations",
-   "s": "RRI.co.id",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdlNNQXJxVS0yakVvX2Y2QkZVamtvcXdkYm8tM1VCRDRqc1Azb1ZaVC1XcDFwSE9sSmxrVkVqcDR1UWtNUWlyc0dEZWdISzZWdENfaHEwaTI3VnBhT0pUSFBlVWVtbkV1UVZUSGo5U2ZjcWMwa1RDV2FzakFMR2NzVXpzcGdoRXNqeWpuWUlTY09OMndReGFVZ253SFhYRTU3QTAwc0RvUUp4TzBtc0FfeXo2TUlDTzNmSDJzZFo2bXpla1ZzdGxPZG82dw?oc=5",
-   "l": "en",
-   "tp": [
-    "overstay",
-    "imigrasi"
    ]
   }
  ]
