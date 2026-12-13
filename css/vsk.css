@@ -139,3 +139,5 @@
 @media (prefers-reduced-motion:reduce){.vsk-footer a{transition:none !important;}}
 @media print{.vsk-footer{display:none !important;}}
 html.vsk-in-frame .vsk-footer{display:none !important;}
+/* tanpa jeda putih antara isi halaman dan footer */
+footer.vsk-footer{margin-top:0 !important}
