@@ -87,7 +87,7 @@ def main():
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     merged, seen = [], set()
     for it in sorted(fresh + old, key=lambda x: x["d"], reverse=True):
-        if it["d"] < cutoff or not news.relevant(it["t"]):
+        if it["d"] < cutoff or not news.usable(it):
             continue
         k = (it["l"], norm(it["t"]))
         if k in seen or similar(it, merged):
