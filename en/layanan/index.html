@@ -15,11 +15,11 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/style.css?v=cefff9af">
-<link rel="stylesheet" href="../../css/vsk.css?v=cefff9af">
+<link rel="stylesheet" href="../../css/style.css?v=681311d4">
+<link rel="stylesheet" href="../../css/vsk.css?v=681311d4">
 </head>
 <body>
-<!-- Header Visaku -->
+<!-- Header Visaku: bar hijau, menu sama di semua situs Visaku -->
 <header class="vsk-header">
   <div class="vsk-bar">
     <div class="vsk-bar__in">
@@ -27,13 +27,72 @@
       <label for="vsk-toggle" class="vsk-burger" aria-hidden="true"><i></i></label>
       <div class="vsk-panel">
         <div class="vsk-left">
-          <ul class="vsk-list" aria-label="Menu"><li><a href="https://visaku.id/landing/index.html">Home</a></li><li><a href="https://visaku.id/pnbp/app.html">PNBP</a></li><li><a href="https://visaku.id/visa-luar-negeri/index.html">Outbound visa</a></li><li><a href="https://visaku.id/jasa-pendirian-usaha/index.html">Business setup</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/social/index.html">Social Event</a></li><li><a href="https://visaku.id/map/index.html">WNA Map</a></li><li><a href="https://visaku.id/housing/index.html">Huni Housing</a></li></ul>
+          <ul class="vsk-list" aria-label="Menu"><li><a href="https://visaku.id">Home</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/social/index.html">Social</a></li><li><a href="https://visaku.id/map/index.html">Map</a></li><li><a href="https://visaku.id/housing/index.html">Housing</a></li><li><a href="https://visaku.id/shop/">Shop</a></li><li><a href="https://visaku.id/my-account/">Account</a></li><li><a class="vsk-cart" href="https://visaku.id/cart/" aria-label="Cart" title="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h2.7l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.5-6.6H6.2"></path></svg><span class="vsk-cart-t">Cart</span></a></li></ul>
         </div>
         <div class="vsk-right"><ul class="vsk-list" aria-label="Visaku domains"><li><a href="https://visaku.id">.id</a></li><li><a href="https://visaku.co.id">.co.id</a></li><li><a href="https://visaku.co">.co</a></li><li><a href="https://visaku.net" aria-current="page">.net</a></li><li><a href="https://visaku.org">.org</a></li><li><a href="https://visaku.sbs">.sbs</a></li></ul></div>
       </div>
     </div>
   </div>
 </header>
+<script>
+  /* Satu skrip untuk: link satu tab, menu aktif otomatis, tinggi bar, dan status akun Visaku (Supabase). */
+  (function () {
+    var h = document.querySelector('.vsk-header');
+    if (!h) return;
+
+    /* Plugin SEO/WordPress sering menambah target="_blank": paksa semua link bar ini buka di tab yang sama */
+    h.querySelectorAll('a').forEach(function (a) {
+      function sameTab() { a.removeAttribute('target'); a.removeAttribute('rel'); }
+      sameTab();
+      a.addEventListener('click', sameTab, true);
+    });
+
+    /* tinggi bar dipakai header lain agar tidak saling menimpa saat gulir */
+    function setH() { document.documentElement.style.setProperty('--vsk-h', h.offsetHeight + 'px'); }
+    setH();
+    window.addEventListener('resize', setH);
+
+    /* menu aktif sesuai halaman yang dibuka */
+    h.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    var path = location.pathname.replace(/index\.html$/, ''), host = location.hostname.replace(/^www\./, ''), best = null, bestLen = -1;
+    h.querySelectorAll('.vsk-left a').forEach(function (a) {
+      var u; try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname.replace(/^www\./, '') !== host) return;
+      var p = u.pathname.replace(/index\.html$/, '');
+      var hit = p === '/' ? path === '/' : (path === p || path.indexOf(p) === 0);
+      if (a.classList.contains('vsk-cart') && /^\/checkout/.test(path)) hit = true;
+      if (/\/my-account\/$/.test(p) && /^\/housing\//.test(path)) hit = false;
+      if (hit && p.length > bestLen) { best = a; bestLen = p.length; }
+    });
+    if (best) best.setAttribute('aria-current', 'page');
+    h.querySelectorAll('.vsk-right a').forEach(function (a) {
+      try { if (new URL(a.href).hostname.replace(/^www\./, '') === host) a.setAttribute('aria-current', 'page'); } catch (e) {}
+    });
+
+    /* akun: satu login Supabase yang sama untuk semua halaman di visaku.id (localStorage satu origin) */
+    var acct = h.querySelector('.vsk-left a[href$="/my-account/"], .vsk-left a.vsk-acct');
+    function updateAcct() {
+      if (!acct) return;
+      var sess = null;
+      try { sess = JSON.parse(localStorage.getItem('sb-rerfjzcpmmwqzufzclsx-auth-token') || 'null'); } catch (e) {}
+      var home = 'https://visaku.id/member/';
+      acct.classList.add('vsk-acct');
+      if (sess && sess.access_token && sess.user) {
+        var meta = sess.user.user_metadata || {};
+        acct.textContent = '@' + (meta.username || 'akun');
+        acct.href = home;
+        acct.title = 'Akun Visaku';
+      } else {
+        acct.textContent = 'Masuk';
+        acct.href = home + (host === 'visaku.id' && !/^\/member\//.test(location.pathname) ? '?next=' + encodeURIComponent(location.pathname + location.search) : '');
+        acct.title = 'Masuk atau daftar akun Visaku';
+      }
+    }
+    updateAcct();
+    window.vskUpdateAccount = updateAcct;
+    window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('sb-rerfjzcpmmwqzufzclsx') === 0) updateAcct(); });
+  })();
+</script>
 
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="container">
@@ -321,7 +380,7 @@
   <div class="palette-list" id="palette-list"></div>
 </div></div>
 <script>window.VISAKU={"base": "../../en/", "assetBase": "../../", "wa": "6287811021198", "s": {"noRes": "No results for", "noResTail": "Try another word or contact us on WhatsApp.", "docs": "documents ready", "of": "of", "q1": "What is your purpose of stay in Indonesia?", "q2": "Where are you now?", "q3": "Recommendations for you", "abroad": "I am still abroad", "inid": "I am already in Indonesia", "back": "← Back", "restart": "Start over", "waBtn": "Free consultation via WhatsApp", "hello": "Hello Visaku, I would like a consultation. Purpose: ", "stAbroad": "still abroad", "stIn": "already in Indonesia", "f0": "Hello Visaku, I would like a consultation.", "fName": "Name", "fNat": "Nationality", "fSvc": "Service", "fPos": "Current location", "fMail": "Email", "fMsg": "Message"}};</script>
-<script src="../../js/search-index-en.js?v=cefff9af-202611302017"></script>
-<script src="../../js/main.js?v=cefff9af"></script>
+<script src="../../js/search-index-en.js?v=681311d4-202612130830"></script>
+<script src="../../js/main.js?v=681311d4"></script>
 <script>document.querySelectorAll('.vsk-yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 </body></html>

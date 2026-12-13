@@ -15,14 +15,14 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=cefff9af">
-<link rel="stylesheet" href="../css/vsk.css?v=cefff9af">
+<link rel="stylesheet" href="../css/style.css?v=681311d4">
+<link rel="stylesheet" href="../css/vsk.css?v=681311d4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Perpanjangan Visa Kunjungan & VOA", "alternateName": "Visit Visa Extension", "description": "Perpanjangan izin tinggal kunjungan 30 hari per periode tanpa antre di kantor imigrasi.", "provider": {"@type": "ProfessionalService", "name": "Visaku", "url": "https://visaku.net"}, "areaServed": "ID", "serviceType": "Visa Masuk"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://visaku.net/"}, {"@type": "ListItem", "position": 2, "name": "Layanan", "item": "https://visaku.net/layanan/index.html"}, {"@type": "ListItem", "position": 3, "name": "Perpanjangan Visa Kunjungan & VOA", "item": "https://visaku.net/layanan/perpanjangan-visa-kunjungan.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bisakah saya memperpanjang lebih dari batas?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Jika masa tinggal habis, ajukan alih status atau keluar Indonesia."}}]}</script>
 </head>
 <body>
-<!-- Header Visaku -->
+<!-- Header Visaku: bar hijau, menu sama di semua situs Visaku -->
 <header class="vsk-header">
   <div class="vsk-bar">
     <div class="vsk-bar__in">
@@ -30,13 +30,72 @@
       <label for="vsk-toggle" class="vsk-burger" aria-hidden="true"><i></i></label>
       <div class="vsk-panel">
         <div class="vsk-left">
-          <ul class="vsk-list" aria-label="Menu"><li><a href="https://visaku.id/landing/index.html">Home</a></li><li><a href="https://visaku.id/pnbp/app.html">PNBP</a></li><li><a href="https://visaku.id/visa-luar-negeri/index.html">Visa luar negeri</a></li><li><a href="https://visaku.id/jasa-pendirian-usaha/index.html">Pendirian Usaha</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/social/index.html">Social Event</a></li><li><a href="https://visaku.id/map/index.html">WNA Map</a></li><li><a href="https://visaku.id/housing/index.html">Huni Housing</a></li></ul>
+          <ul class="vsk-list" aria-label="Menu"><li><a href="https://visaku.id">Home</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/social/index.html">Social</a></li><li><a href="https://visaku.id/map/index.html">Map</a></li><li><a href="https://visaku.id/housing/index.html">Housing</a></li><li><a href="https://visaku.id/shop/">Shop</a></li><li><a href="https://visaku.id/my-account/">Account</a></li><li><a class="vsk-cart" href="https://visaku.id/cart/" aria-label="Keranjang" title="Keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h2.7l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.5-6.6H6.2"></path></svg><span class="vsk-cart-t">Keranjang</span></a></li></ul>
         </div>
         <div class="vsk-right"><ul class="vsk-list" aria-label="Domain Visaku"><li><a href="https://visaku.id">.id</a></li><li><a href="https://visaku.co.id">.co.id</a></li><li><a href="https://visaku.co">.co</a></li><li><a href="https://visaku.net" aria-current="page">.net</a></li><li><a href="https://visaku.org">.org</a></li><li><a href="https://visaku.sbs">.sbs</a></li></ul></div>
       </div>
     </div>
   </div>
 </header>
+<script>
+  /* Satu skrip untuk: link satu tab, menu aktif otomatis, tinggi bar, dan status akun Visaku (Supabase). */
+  (function () {
+    var h = document.querySelector('.vsk-header');
+    if (!h) return;
+
+    /* Plugin SEO/WordPress sering menambah target="_blank": paksa semua link bar ini buka di tab yang sama */
+    h.querySelectorAll('a').forEach(function (a) {
+      function sameTab() { a.removeAttribute('target'); a.removeAttribute('rel'); }
+      sameTab();
+      a.addEventListener('click', sameTab, true);
+    });
+
+    /* tinggi bar dipakai header lain agar tidak saling menimpa saat gulir */
+    function setH() { document.documentElement.style.setProperty('--vsk-h', h.offsetHeight + 'px'); }
+    setH();
+    window.addEventListener('resize', setH);
+
+    /* menu aktif sesuai halaman yang dibuka */
+    h.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    var path = location.pathname.replace(/index\.html$/, ''), host = location.hostname.replace(/^www\./, ''), best = null, bestLen = -1;
+    h.querySelectorAll('.vsk-left a').forEach(function (a) {
+      var u; try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname.replace(/^www\./, '') !== host) return;
+      var p = u.pathname.replace(/index\.html$/, '');
+      var hit = p === '/' ? path === '/' : (path === p || path.indexOf(p) === 0);
+      if (a.classList.contains('vsk-cart') && /^\/checkout/.test(path)) hit = true;
+      if (/\/my-account\/$/.test(p) && /^\/housing\//.test(path)) hit = false;
+      if (hit && p.length > bestLen) { best = a; bestLen = p.length; }
+    });
+    if (best) best.setAttribute('aria-current', 'page');
+    h.querySelectorAll('.vsk-right a').forEach(function (a) {
+      try { if (new URL(a.href).hostname.replace(/^www\./, '') === host) a.setAttribute('aria-current', 'page'); } catch (e) {}
+    });
+
+    /* akun: satu login Supabase yang sama untuk semua halaman di visaku.id (localStorage satu origin) */
+    var acct = h.querySelector('.vsk-left a[href$="/my-account/"], .vsk-left a.vsk-acct');
+    function updateAcct() {
+      if (!acct) return;
+      var sess = null;
+      try { sess = JSON.parse(localStorage.getItem('sb-rerfjzcpmmwqzufzclsx-auth-token') || 'null'); } catch (e) {}
+      var home = 'https://visaku.id/member/';
+      acct.classList.add('vsk-acct');
+      if (sess && sess.access_token && sess.user) {
+        var meta = sess.user.user_metadata || {};
+        acct.textContent = '@' + (meta.username || 'akun');
+        acct.href = home;
+        acct.title = 'Akun Visaku';
+      } else {
+        acct.textContent = 'Masuk';
+        acct.href = home + (host === 'visaku.id' && !/^\/member\//.test(location.pathname) ? '?next=' + encodeURIComponent(location.pathname + location.search) : '');
+        acct.title = 'Masuk atau daftar akun Visaku';
+      }
+    }
+    updateAcct();
+    window.vskUpdateAccount = updateAcct;
+    window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('sb-rerfjzcpmmwqzufzclsx') === 0) updateAcct(); });
+  })();
+</script>
 
 <a class="skip" href="#main">Lewati ke konten</a>
 <div class="topbar"><div class="container">
@@ -95,7 +154,7 @@
   <h3>Visa Kunjungan Single Entry (211 / C1)</h3><div class="en">Single Entry Visit Visa</div>
   <p>Visa kunjungan satu kali perjalanan berlaku 60 hari dan dapat diperpanjang hingga 4× 30 hari.</p>
   <div class="meta"><span>Lihat detail</span><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div></a></div></div></section>
-    <section class="newsblk"><div class="nhead"><h2>Kabar terbaru terkait</h2><span class="pill-lite"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Diperbarui otomatis: 2026-11-30 20:17 UTC</span></div><ul class="news"><li class="news-item" data-tp="voa"><div class="nmeta"><time datetime="2026-11-27">27 Nov 2026</time><span class="src">FORTUNE Indonesia</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNWVVKR3p2aEl6QnJPLWF4RjZTYlg5Sk1aLUVRdG1qd2VheEFjeEUtdEJtZmVmYTI0OC1ERG5MYWVpdTc4VkM1c21QeHdQeTBqREEyTWJWaUNuQ2pTdHRlX281dklUeGpQZjE2UTBmZWVPbnhHSHlmaGhVMVZpVTNYRENCbXdjNHE2VndHNFFLX1AyejZqcXVkNA?oc=5" target="_blank" rel="nofollow noopener">Daftar Negara Eropa Bebas Visa Bagi WNI, Bisa Tinggal 30 Hari</a><div class="ntags"><span class="tag cat">VOA &amp; Visa Kunjungan</span><a class="nsvc" href="../layanan/visa-on-arrival.html">Layanan terkait: Visa on Arrival →</a></div></li><li class="news-item" data-tp="voa"><div class="nmeta"><time datetime="2026-11-25">25 Nov 2026</time><span class="src">The Official eVisa website for Indonesia</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPQjNjanB5WnU0UWVJQWdDQUt3WV9GZkVWTncwREtJeXdSX25IbGJ3TzNxMl9BeXczSnVFaHJacG9QVVdoMG1HZC1PN2JySUQ0cTJYNzJweHVYX255Q1dOT3hXeW5JeFM5dE5walJyU3pfeFMyZGFZOFRtdFN6cEF3Tw?oc=5" target="_blank" rel="nofollow noopener">The Official Indonesian e-Visa Website</a><div class="ntags"><span class="tag cat">VOA &amp; Visa Kunjungan</span><a class="nsvc" href="../layanan/visa-on-arrival.html">Layanan terkait: Visa on Arrival →</a></div></li><li class="news-item" data-tp="voa"><div class="nmeta"><time datetime="2026-11-25">25 Nov 2026</time><span class="src">Kompas.com</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSEhMLU5FRHdhN2JLT1ZyaGVlUkx0STE3UUZjalVqOThxaHUxazNfMW8zSkhZR2ZBNTRpTHVkNjRyQzVQQjl6Z2t2bkhzUUppM005THJqRUFfTWNVeDNyeVBxVzQwQ3p3TVYtY1BBeDRvdmNSZE8teWM3RmZEbWpqcExpMHpDUGNsek5wb1FTVUhIYkVKUlNMcjFvTnQtQlNxRTdiTzQ0ejhyY1cxdDZEbWd2blBTcDNYSDJFY2FqZFV3NlE?oc=5" target="_blank" rel="nofollow noopener">6 Negara Bebas Visa untuk WNI dengan Masa Tinggal Lama, Ada hingga 4 Bulan</a><div class="ntags"><span class="tag cat">VOA &amp; Visa Kunjungan</span><a class="nsvc" href="../layanan/visa-on-arrival.html">Layanan terkait: Visa on Arrival →</a></div></li></ul></section>
+    <section class="newsblk"><div class="nhead"><h2>Kabar terbaru terkait</h2><span class="pill-lite"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Diperbarui otomatis: 2026-12-13 08:30 UTC</span></div><ul class="news"><li class="news-item" data-tp="voa"><div class="nmeta"><time datetime="2026-12-13">13 Des 2026</time><span class="src">iNews.ID</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOd3IwYmRfT2wzX3htQzVtMTlra1NNVlBkSVo5Ym1mS0RfXzdaWUczZHRDNzNLYXRBejk0MUlzQ3dQZERTWUMzMkdMNkNvSDZSMlVIMDZOOGF0QnhDUkRkczRNckxHNUJTeHplUDYxU0lydW1LNGRYTWotU2hYQm1mVFNJdENCMFZwbnhMR0pTOTE1Q0ZYaTk1R2lPdXBFbHRJTUtpWVlBMU5FZW9KblFaWW9kajc0dkg3R2JUS1R30gHDAUFVX3lxTE80VTZJSWtZUUpUdVdRYlhuNVRsRXcxNlFlbDBBU1hPcDdjYjlndU9RbV9aZmxhX0xHRm0tYmUweWdnZEtnUGVmOGVsZGJpcEllVmNndmFkdUhVeWRpM3hmcV90UlRBNGlQcXBIZm9sczVMcmk0X1lWMEM0WENMd3dHWldjLVZYRDRSNE80enlsbi16M09YQ2dsRTM1RFRBdVlHSTVmTmRVWEFWeDlXcmpYYXZjYi0zREc4bnFuYlptWVFIZw?oc=5" target="_blank" rel="nofollow noopener">Kabar Baik! Korea Selatan Perpanjang Bebas Visa Turis Indonesia hingga Desember 2027</a><div class="ntags"><span class="tag cat">VOA &amp; Visa Kunjungan</span><a class="nsvc" href="../layanan/visa-on-arrival.html">Layanan terkait: Visa on Arrival →</a></div></li><li class="news-item" data-tp="voa"><div class="nmeta"><time datetime="2026-12-12">12 Des 2026</time><span class="src">Kabarindoraya.com</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNWXNFNkJiZmMxdlhtRmtXT3NXVGxmR080TnBvczE0cjg0MU5aNjNwcG5GZ285VlV2MWpyaUs5cDMxTld4cWd2aEpsQnFkZUpLc1hGX01lM05uX1dCaXVjOG1yQWs0TFJJSDFpMGExMEVFLUs5SlRkUTlxYnU2LUZmMmwwbGJtd2NHdnF5elpURUNoblNEb2JOeQ?oc=5" target="_blank" rel="nofollow noopener">Soroti Turis Bermasalah, Demer DPR Desak Evaluasi Bebas Visa dan VoA</a><div class="ntags"><span class="tag cat">VOA &amp; Visa Kunjungan</span><a class="nsvc" href="../layanan/visa-on-arrival.html">Layanan terkait: Visa on Arrival →</a></div></li><li class="news-item" data-tp="voa"><div class="nmeta"><time datetime="2026-12-11">11 Des 2026</time><span class="src">CNBC Indonesia</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPOEJiVGhZVVFOZHVXU1NveG9IUzU2X1NFak4wdjl5d2ZYVWZnRXZ4cFdPQ2hPZ2FzS1hfbGtwZ1Q5ekc3aG5Bd0p1YW9JWVJiWmJHRUp4bVo2SDVrdy1Gd1E5bVhqaUFrZVdmc181RWZ5NEVvWFhZUzRMdFJ6UWstM1Rwa0dOMGdiQU5SZWN5bkozeFNxbDRkYTlMQmYtZ1pBTzFnZjV1TGNmaDB5Uk1YQ2JBY2pFYTBwUzZhMFJoS1B1LWZhWlFOWVlRNWNwQdIB0wFBVV95cUxPNTNnRHcwVWVkWkpnM3ZWQzdUMUdLWFJiQmpOa20yUmo0V3VNM3VPemNOV1VvLVJsdkhMaFBzYmxjRktKOWIwOHBNajd6ckZKN182NEJkeG1JSHhnNGcxOFdlNkRtc2Zwa1IwazFyWFJiZDA3RjhxNjUtMEtxTGJqNE1QU2xKRUdnOGtHdi1kRnFkQTBtdzRSdk8xU1N2SUd2QlhxM2xEaWR2R0Zrd0QxNzNoV01ndjJwZGZBVlBVRXl3TTl0cWhaeHVaeFlYU2RyNmFJ?oc=5" target="_blank" rel="nofollow noopener">Good News! Korsel Perpanjang Bebas Visa Turis RI Hingga Desember 2027</a><div class="ntags"><span class="tag cat">VOA &amp; Visa Kunjungan</span><a class="nsvc" href="../layanan/visa-on-arrival.html">Layanan terkait: Visa on Arrival →</a></div></li></ul></section>
     <div class="legal"><b>Dasar hukum:</b> UU No. 6/2011</div>
     <p class="disclaimer">Informasi ini bersifat umum dan edukatif; ketentuan, tarif PNBP, dan estimasi waktu dapat berubah sewaktu-waktu mengikuti kebijakan Imigrasi, Kemnaker, dan instansi terkait. Tim Visaku memverifikasi persyaratan terbaru sebelum pengajuan.</p>
   </div>
@@ -177,7 +236,7 @@
   <div class="palette-list" id="palette-list"></div>
 </div></div>
 <script>window.VISAKU={"base": "../", "assetBase": "../", "wa": "6287811021198", "s": {"noRes": "Tidak ada hasil untuk", "noResTail": "Coba kata lain atau hubungi kami via WhatsApp.", "docs": "dokumen siap", "of": "dari", "q1": "Apa tujuan Anda tinggal di Indonesia?", "q2": "Di mana Anda saat ini?", "q3": "Rekomendasi untuk Anda", "abroad": "Saya masih di luar negeri", "inid": "Saya sudah berada di Indonesia", "back": "← Kembali", "restart": "Ulangi", "waBtn": "Konsultasi gratis via WhatsApp", "hello": "Halo Visaku, saya ingin konsultasi. Tujuan: ", "stAbroad": "masih di luar negeri", "stIn": "sudah di Indonesia", "f0": "Halo Visaku, saya ingin berkonsultasi.", "fName": "Nama", "fNat": "Kewarganegaraan", "fSvc": "Layanan", "fPos": "Posisi saat ini", "fMail": "Email", "fMsg": "Pesan"}};</script>
-<script src="../js/search-index.js?v=cefff9af-202611302017"></script>
-<script src="../js/main.js?v=cefff9af"></script>
+<script src="../js/search-index.js?v=681311d4-202612130830"></script>
+<script src="../js/main.js?v=681311d4"></script>
 <script>document.querySelectorAll('.vsk-yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 </body></html>

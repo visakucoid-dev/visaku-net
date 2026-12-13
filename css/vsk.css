@@ -1,8 +1,8 @@
 /* ==========================================================================
    Bar Visaku (header atas + footer bawah) — dari blok HTML Visaku, disesuaikan untuk visaku.net
    ========================================================================== */
-:root{--vsk-h:40px}
-@media (max-width:1080px){:root{--vsk-h:52px}}
+:root{--vsk-h:48px}
+@media (max-width:760px){:root{--vsk-h:52px}}
 /* header utama situs menempel tepat di bawah bar Visaku */
 .header{top:var(--vsk-h)}
 .detail-main section{scroll-margin-top:160px}
@@ -10,57 +10,62 @@
 .drawer{z-index:10001}
 .palette{z-index:10002}
 
-/* ---------- Header Visaku ---------- */
+/* ---------- Header Visaku (hijau, sama dengan visaku.id) ---------- */
   .vsk-header {
     --vsk-navy: #0f1b2d;
     --vsk-navy-2: #1b2b45;
     --vsk-gold: #f5c518;
     --vsk-gold-soft: rgba(245, 197, 24, .16);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9999; width: 100%;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    position: sticky; top: 0; z-index: 9999; width: 100%;
     box-sizing: border-box; line-height: 1.4;
   }
-  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10000; background: #0f1b2d; }
   .vsk-header *, .vsk-header *::before, .vsk-header *::after { box-sizing: border-box; }
+  .vsk-header::before, .vsk-header::after { content: none !important; display: none !important; }
   .vsk-header a { text-decoration: none; transition: background-color .15s, color .15s; }
   .vsk-header a:focus-visible { outline: 2px solid var(--vsk-gold); outline-offset: 2px; border-radius: 6px; }
 
-  .vsk-bar { background: var(--vsk-navy); color: #c9d2e3; position: relative; }
+  /* latar bar: hijau mint, sesuai gambar tombol acuan; teks biru tua agar terbaca */
+  .vsk-header { --vsk-bar-bg: #2eea98; }
+  .vsk-bar { background: var(--vsk-bar-bg); color: var(--vsk-navy); position: relative; }
   .vsk-bar__in { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
-  .vsk-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+  .vsk-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
   .vsk-left, .vsk-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .vsk-list { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; min-width: 0; }
   .vsk-list a {
-    display: block; padding: 5px 11px; border-radius: 999px; white-space: nowrap;
-    font-size: 13px; font-weight: 600; color: #c9d2e3;
+    display: block; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+    font-size: 15px; font-weight: 600; color: var(--vsk-navy); /* ukuran font sama dengan menu utama visaku.id */
   }
-  .vsk-list a:hover { color: #fff; background: var(--vsk-navy-2); }
-  .vsk-list a[aria-current="page"] { color: var(--vsk-gold); background: var(--vsk-gold-soft); }
+  .vsk-list a:hover { color: var(--vsk-navy); background: rgba(15, 27, 45, .12); }
+  .vsk-list a[aria-current="page"] { color: #fff; background: var(--vsk-navy); }
 
-  .vsk-social { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-  .vsk-social a { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #c9d2e3; }
-  .vsk-social a:hover { color: var(--vsk-gold); background: var(--vsk-navy-2); }
-  .vsk-social svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .vsk-social svg .vsk-fill { fill: currentColor; stroke: none; }
+  /* ikon keranjang (dari visaku.id); teksnya hanya tampil di menu HP */
+  .vsk-header .vsk-cart { display: inline-flex; align-items: center; gap: 10px; }
+  .vsk-cart svg { display: block; width: 18px; height: 18px; flex: 0 0 auto; }
+  .vsk-cart-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .vsk-view { position: fixed; left: 0; right: 0; bottom: 0; top: 92px; z-index: 9998; background: #fff; }
-  .vsk-view[hidden] { display: none; }
-  .vsk-view iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .vsk-toggle { display: none !important; }
+  .vsk-header .vsk-burger { display: none !important; }
 
-  .vsk-toggle { position: absolute; opacity: 0; pointer-events: none; }
-  .vsk-burger { display: none; }
-
-  @media (max-width: 1080px) {
+  /* tablet: rapatkan agar menu dan domain muat satu baris */
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .vsk-panel { flex-wrap: wrap; row-gap: 0; }
+    .vsk-left, .vsk-right { gap: 6px; }
+    .vsk-list { gap: 2px; }
+    .vsk-list a { padding: 6px 9px; font-size: 14px; }
+  }
+  /* HP: ikon 3 garis, menu terbuka ke bawah */
+  @media (max-width: 760px) {
     .vsk-bar__in { height: 52px; display: flex; align-items: center; justify-content: flex-end; }
-    .vsk-burger {
-      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
+    .vsk-header .vsk-burger {
+      display: grid !important; place-items: center; width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    .vsk-burger:hover { background: var(--vsk-navy-2); }
+    .vsk-burger:hover { background: rgba(15, 27, 45, .12); }
     .vsk-burger i, .vsk-burger i::before, .vsk-burger i::after {
       content: ""; display: block; width: 22px; height: 2px; border-radius: 2px;
-      background: #fff; position: relative; transition: transform .2s, background-color .2s;
+      background: var(--vsk-navy); position: relative; transition: transform .2s, background-color .2s;
     }
     .vsk-burger i::before { position: absolute; top: -7px; }
     .vsk-burger i::after { position: absolute; top: 7px; }
@@ -72,7 +77,7 @@
     .vsk-panel {
       display: none; position: absolute; left: 0; right: 0; top: 100%;
       flex-direction: column; align-items: stretch; gap: 0;
-      background: var(--vsk-navy); border-top: 1px solid var(--vsk-navy-2);
+      background: var(--vsk-bar-bg); border-top: 1px solid rgba(15, 27, 45, .18);
       padding: 8px 16px 20px; max-height: calc(100vh - 52px); overflow-y: auto;
       box-shadow: 0 16px 32px rgba(15, 27, 45, .35);
     }
@@ -81,21 +86,20 @@
     .vsk-left, .vsk-right { flex-direction: column; align-items: stretch; gap: 0; }
     .vsk-left .vsk-list { flex-direction: column; align-items: stretch; gap: 0; }
     .vsk-left .vsk-list a {
-      font-size: 17px; padding: 14px 4px; border-radius: 0; color: #fff;
-      border-bottom: 1px solid var(--vsk-navy-2);
+      font-size: 17px; padding: 14px 4px; border-radius: 0; color: var(--vsk-navy);
+      border-bottom: 1px solid rgba(15, 27, 45, .18);
     }
-    .vsk-left .vsk-list a:hover,
-    .vsk-left .vsk-list a[aria-current="page"] { background: transparent; color: var(--vsk-gold); }
+    .vsk-left .vsk-list a:hover { background: transparent; color: var(--vsk-navy); }
+    .vsk-left .vsk-list a[aria-current="page"] { background: var(--vsk-navy); color: #fff; }
+    .vsk-cart-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    .vsk-cart svg { width: 22px; height: 22px; }
 
     .vsk-right { padding-top: 16px; gap: 14px; }
     .vsk-right .vsk-list { flex-wrap: wrap; gap: 8px; }
     .vsk-right .vsk-list a {
-      font-size: 15px; padding: 9px 16px; background: var(--vsk-navy-2); color: #fff;
+      font-size: 15px; padding: 9px 16px; background: rgba(15, 27, 45, .1); color: var(--vsk-navy);
     }
-    .vsk-right .vsk-list a[aria-current="page"] { color: var(--vsk-gold); background: var(--vsk-gold-soft); }
-    .vsk-social { gap: 8px; }
-    .vsk-social a { width: 44px; height: 44px; background: var(--vsk-navy-2); color: #fff; }
-    .vsk-social svg { width: 20px; height: 20px; }
+    .vsk-right .vsk-list a[aria-current="page"] { color: #fff; background: var(--vsk-navy); }
   }
   @media (prefers-reduced-motion: reduce) {
     .vsk-header a, .vsk-burger i, .vsk-burger i::before, .vsk-burger i::after { transition: none; }

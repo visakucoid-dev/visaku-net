@@ -15,14 +15,14 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=cefff9af">
-<link rel="stylesheet" href="../css/vsk.css?v=cefff9af">
+<link rel="stylesheet" href="../css/style.css?v=681311d4">
+<link rel="stylesheet" href="../css/vsk.css?v=681311d4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Pengesahan RPTKA", "alternateName": "Expatriate Manpower Utilization Plan", "description": "Rencana Penggunaan Tenaga Kerja Asing — dokumen wajib pertama sebelum mempekerjakan WNA.", "provider": {"@type": "ProfessionalService", "name": "Visaku", "url": "https://visaku.net"}, "areaServed": "ID", "serviceType": "Izin Kerja TKA"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://visaku.net/"}, {"@type": "ListItem", "position": 2, "name": "Layanan", "item": "https://visaku.net/layanan/index.html"}, {"@type": "ListItem", "position": 3, "name": "Pengesahan RPTKA", "item": "https://visaku.net/layanan/rptka.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah semua jabatan bisa diisi TKA?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Ada jabatan yang dilarang dan kuota tertentu. Kami cek kelayakan awal sebelum mengajukan."}}, {"@type": "Question", "name": "Apakah RPTKA berbeda dengan IMTA?", "acceptedAnswer": {"@type": "Answer", "text": "IMTA adalah istilah lama. Kini mekanismenya adalah RPTKA dan notifikasi penggunaan TKA."}}]}</script>
 </head>
 <body>
-<!-- Header Visaku -->
+<!-- Header Visaku: bar hijau, menu sama di semua situs Visaku -->
 <header class="vsk-header">
   <div class="vsk-bar">
     <div class="vsk-bar__in">
@@ -30,13 +30,72 @@
       <label for="vsk-toggle" class="vsk-burger" aria-hidden="true"><i></i></label>
       <div class="vsk-panel">
         <div class="vsk-left">
-          <ul class="vsk-list" aria-label="Menu"><li><a href="https://visaku.id/landing/index.html">Home</a></li><li><a href="https://visaku.id/pnbp/app.html">PNBP</a></li><li><a href="https://visaku.id/visa-luar-negeri/index.html">Visa luar negeri</a></li><li><a href="https://visaku.id/jasa-pendirian-usaha/index.html">Pendirian Usaha</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/social/index.html">Social Event</a></li><li><a href="https://visaku.id/map/index.html">WNA Map</a></li><li><a href="https://visaku.id/housing/index.html">Huni Housing</a></li></ul>
+          <ul class="vsk-list" aria-label="Menu"><li><a href="https://visaku.id">Home</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/social/index.html">Social</a></li><li><a href="https://visaku.id/map/index.html">Map</a></li><li><a href="https://visaku.id/housing/index.html">Housing</a></li><li><a href="https://visaku.id/shop/">Shop</a></li><li><a href="https://visaku.id/my-account/">Account</a></li><li><a class="vsk-cart" href="https://visaku.id/cart/" aria-label="Keranjang" title="Keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h2.7l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.5-6.6H6.2"></path></svg><span class="vsk-cart-t">Keranjang</span></a></li></ul>
         </div>
         <div class="vsk-right"><ul class="vsk-list" aria-label="Domain Visaku"><li><a href="https://visaku.id">.id</a></li><li><a href="https://visaku.co.id">.co.id</a></li><li><a href="https://visaku.co">.co</a></li><li><a href="https://visaku.net" aria-current="page">.net</a></li><li><a href="https://visaku.org">.org</a></li><li><a href="https://visaku.sbs">.sbs</a></li></ul></div>
       </div>
     </div>
   </div>
 </header>
+<script>
+  /* Satu skrip untuk: link satu tab, menu aktif otomatis, tinggi bar, dan status akun Visaku (Supabase). */
+  (function () {
+    var h = document.querySelector('.vsk-header');
+    if (!h) return;
+
+    /* Plugin SEO/WordPress sering menambah target="_blank": paksa semua link bar ini buka di tab yang sama */
+    h.querySelectorAll('a').forEach(function (a) {
+      function sameTab() { a.removeAttribute('target'); a.removeAttribute('rel'); }
+      sameTab();
+      a.addEventListener('click', sameTab, true);
+    });
+
+    /* tinggi bar dipakai header lain agar tidak saling menimpa saat gulir */
+    function setH() { document.documentElement.style.setProperty('--vsk-h', h.offsetHeight + 'px'); }
+    setH();
+    window.addEventListener('resize', setH);
+
+    /* menu aktif sesuai halaman yang dibuka */
+    h.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    var path = location.pathname.replace(/index\.html$/, ''), host = location.hostname.replace(/^www\./, ''), best = null, bestLen = -1;
+    h.querySelectorAll('.vsk-left a').forEach(function (a) {
+      var u; try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname.replace(/^www\./, '') !== host) return;
+      var p = u.pathname.replace(/index\.html$/, '');
+      var hit = p === '/' ? path === '/' : (path === p || path.indexOf(p) === 0);
+      if (a.classList.contains('vsk-cart') && /^\/checkout/.test(path)) hit = true;
+      if (/\/my-account\/$/.test(p) && /^\/housing\//.test(path)) hit = false;
+      if (hit && p.length > bestLen) { best = a; bestLen = p.length; }
+    });
+    if (best) best.setAttribute('aria-current', 'page');
+    h.querySelectorAll('.vsk-right a').forEach(function (a) {
+      try { if (new URL(a.href).hostname.replace(/^www\./, '') === host) a.setAttribute('aria-current', 'page'); } catch (e) {}
+    });
+
+    /* akun: satu login Supabase yang sama untuk semua halaman di visaku.id (localStorage satu origin) */
+    var acct = h.querySelector('.vsk-left a[href$="/my-account/"], .vsk-left a.vsk-acct');
+    function updateAcct() {
+      if (!acct) return;
+      var sess = null;
+      try { sess = JSON.parse(localStorage.getItem('sb-rerfjzcpmmwqzufzclsx-auth-token') || 'null'); } catch (e) {}
+      var home = 'https://visaku.id/member/';
+      acct.classList.add('vsk-acct');
+      if (sess && sess.access_token && sess.user) {
+        var meta = sess.user.user_metadata || {};
+        acct.textContent = '@' + (meta.username || 'akun');
+        acct.href = home;
+        acct.title = 'Akun Visaku';
+      } else {
+        acct.textContent = 'Masuk';
+        acct.href = home + (host === 'visaku.id' && !/^\/member\//.test(location.pathname) ? '?next=' + encodeURIComponent(location.pathname + location.search) : '');
+        acct.title = 'Masuk atau daftar akun Visaku';
+      }
+    }
+    updateAcct();
+    window.vskUpdateAccount = updateAcct;
+    window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('sb-rerfjzcpmmwqzufzclsx') === 0) updateAcct(); });
+  })();
+</script>
 
 <a class="skip" href="#main">Lewati ke konten</a>
 <div class="topbar"><div class="container">
@@ -99,7 +158,7 @@
   <h3>Perpanjangan &amp; Perubahan RPTKA</h3><div class="en">RPTKA Renewal &amp; Amendment</div>
   <p>Perpanjangan RPTKA atau perubahan jabatan/lokasi/jumlah TKA agar tetap patuh.</p>
   <div class="meta"><span>Lihat detail</span><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div></a></div></div></section>
-    <section class="newsblk"><div class="nhead"><h2>Kabar terbaru terkait</h2><span class="pill-lite"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Diperbarui otomatis: 2026-11-30 20:17 UTC</span></div><ul class="news"><li class="news-item" data-tp="tka investasi"><div class="nmeta"><time datetime="2026-11-29">29 Nov 2026</time><span class="src">VOICE Indonesia</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQdGpmN2g3MllOTk9XSnh4ai1uc3F6U0h1YXZxZE96bHZhSFdIY1JVd3lZcU5RTlFtNmJJU3lBWGFtczZ5ZU9WeWd1WURFZzBOWVFGVHRHY2UxQkREd0pKbjVlUTByMEkzVW1TbTBPVERaWWZRWWdXQTd2LW0zcXBqZjFOLThGUC1BaHVBZmw0VElyS2l0aXpvNjFaUWM?oc=5" target="_blank" rel="nofollow noopener">Integrasi OSS Bikin Proses Izin TKA Investor Terbit Lebih Cepat</a><div class="ntags"><span class="tag cat">Tenaga Kerja Asing</span><span class="tag cat">Investasi &amp; PT PMA</span><a class="nsvc" href="../layanan/rptka.html">Layanan terkait: Pengesahan RPTKA →</a></div></li><li class="news-item" data-tp="tka investasi"><div class="nmeta"><time datetime="2026-11-28">28 Nov 2026</time><span class="src">ANTARA News Papua Tengah</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxQdzdiQnNndVVyS0JjakpmX0NwQzkwbWV3U0lReFBzR04zNFl2YTk0Um1NbDV4SnduNjhieEJWSnJTMHlxbWRlZlpPc1J6bnJTU0Jvd3ZzWTFjM0pCTXpRRmJWUUtDdEtuSmtKeGpqdjFucXlGWFRwRG5GcUEySGc0aUw2VEJaWUdEWTl1ekZGd2RrN0wxTEhwSElKNUtRVzZsX19qLUZ6WUhCdkd2Z1FvVkFySUlaa3A4clNpTzF1cHRHQWI4TlRsYTQzMlBscERvc1lOR3JQbFZVMmpKTk93RVRVTQ?oc=5" target="_blank" rel="nofollow noopener">Pangkas birokrasi lewat SKB tiga menteri, izin TKA investor kini terintegrasi melalui sistem OSS</a><div class="ntags"><span class="tag cat">Tenaga Kerja Asing</span><span class="tag cat">Investasi &amp; PT PMA</span><a class="nsvc" href="../layanan/rptka.html">Layanan terkait: Pengesahan RPTKA →</a></div></li><li class="news-item" data-tp="tka"><div class="nmeta"><time datetime="2026-11-25">25 Nov 2026</time><span class="src">Portal Resmi Kabupaten Cirebon</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQSlVpbUVlX0JEY0ptdnhyS0RXb09QMWZpcjVtY1dIZWFqTDdxdEZfbGtBTThaU01sdWFYU0ZMQnRhQ3UyZVhoeW5QX3N3Skd6anp5b3pzOXV5THdPSGMtV09DODNYNjU0a1pCNm9tV0VtcThRSHctazhSaE5PX0lkQklhdkJXVGJib3g3S0xVQ212R0hxa0pLckRyY0RLNllw?oc=5" target="_blank" rel="nofollow noopener">Disnaker Kabupaten Cirebon Bidik Retribusi dari Perpanjangan Izin 500 TKA</a><div class="ntags"><span class="tag cat">Tenaga Kerja Asing</span><a class="nsvc" href="../layanan/rptka.html">Layanan terkait: Pengesahan RPTKA →</a></div></li></ul></section>
+    <section class="newsblk"><div class="nhead"><h2>Kabar terbaru terkait</h2><span class="pill-lite"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Diperbarui otomatis: 2026-12-13 08:30 UTC</span></div><ul class="news"><li class="news-item" data-tp="kitas overstay imigrasi"><div class="nmeta"><time datetime="2026-12-13">13 Des 2026</time><span class="src">Go Bekasi</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQRjV4RW5FZTk4NGdQeWJpMEdPUjZ2azJKcHFyTW9rNFJWdW9FR0ZRUmxLYUxaN1g2dnQ4NHhHOEt6Z0IxTDQ4ZnpKTFZYblBnWnJYLVlGRDd5TVVDQjRoM0J5Slk0bWNGdklEYVp4VUU0d0tONFRYSXkyanZhRTBFQjg0OXh2Vkd3U29mam91S21veG1Ec3JwbHNjQURDRkpnc0FqSDRjbk9VcGF1MkdqWjE2ei1MWXBleFE?oc=5" target="_blank" rel="nofollow noopener">Imigrasi Bekasi Deportasi Dua WN Pakistan Penyalahguna ITAS Investor di Cikarang Utara</a><div class="ntags"><span class="tag cat">KITAS / ITAS</span><span class="tag cat">Overstay &amp; Sanksi</span><a class="nsvc" href="../layanan/itas-kerja-312.html">Layanan terkait: KITAS Kerja →</a></div></li><li class="news-item" data-tp="kitas imigrasi"><div class="nmeta"><time datetime="2026-12-11">11 Des 2026</time><span class="src">PELITA KARAWANG</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxOUy1lcnUtaUUwUEcycW9zMWZxMjJlc0JfZy16c3Q1dUx2Y2docWUtS1dkNnZzY3l3ckRCQUJuU01pb3ktaXRQa3ZOMjNkRWszNGNNbEp6WVptVmxpdlZvOE1yYzlQM1dvSlpoWWFFcG1iNUdEZGctS3RCRGVrWFBhUldvcWFJT2M?oc=5" target="_blank" rel="nofollow noopener">Imigrasi Karawang Catat Lonjakan WNA, ITAS Pekerja Asing Tembus 924 Permohonan</a><div class="ntags"><span class="tag cat">KITAS / ITAS</span><span class="tag cat">Kebijakan Imigrasi</span><a class="nsvc" href="../layanan/itas-kerja-312.html">Layanan terkait: KITAS Kerja →</a></div></li><li class="news-item" data-tp="tka imigrasi"><div class="nmeta"><time datetime="2026-12-11">11 Des 2026</time><span class="src">Jurnal Jatim</span></div><a class="ntitle" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOamctN2NuMFhiRTljcEc5NE1hM2J3bnFsNFVHa2l6LVRudXl3bVFIQlRhaFMwbGlkRlVFRHBfd3drZXlxOWRkeUNNdGdVUXFhdUVmZXZ0SHJJZEVDc3dxMHd4LUlGNVFJVWJoeDRLanptemppMmE3M3ozMnFtVE1DUWNXdzdsdGVKWWFIX3UwQkwxVWFqdXd6RERNY0gxbjVCUW5qZFIzaUpVVHluUXc?oc=5" target="_blank" rel="nofollow noopener">Imigrasi Kediri Warning Perusahaan Penjamin TKA, Langgar Aturan Bisa Diblokir</a><div class="ntags"><span class="tag cat">Tenaga Kerja Asing</span><span class="tag cat">Kebijakan Imigrasi</span><a class="nsvc" href="../layanan/rptka.html">Layanan terkait: Pengesahan RPTKA →</a></div></li></ul></section>
     <div class="legal"><b>Dasar hukum:</b> PP No. 34/2021 tentang Penggunaan TKA</div>
     <p class="disclaimer">Informasi ini bersifat umum dan edukatif; ketentuan, tarif PNBP, dan estimasi waktu dapat berubah sewaktu-waktu mengikuti kebijakan Imigrasi, Kemnaker, dan instansi terkait. Tim Visaku memverifikasi persyaratan terbaru sebelum pengajuan.</p>
   </div>
@@ -181,7 +240,7 @@
   <div class="palette-list" id="palette-list"></div>
 </div></div>
 <script>window.VISAKU={"base": "../", "assetBase": "../", "wa": "6287811021198", "s": {"noRes": "Tidak ada hasil untuk", "noResTail": "Coba kata lain atau hubungi kami via WhatsApp.", "docs": "dokumen siap", "of": "dari", "q1": "Apa tujuan Anda tinggal di Indonesia?", "q2": "Di mana Anda saat ini?", "q3": "Rekomendasi untuk Anda", "abroad": "Saya masih di luar negeri", "inid": "Saya sudah berada di Indonesia", "back": "← Kembali", "restart": "Ulangi", "waBtn": "Konsultasi gratis via WhatsApp", "hello": "Halo Visaku, saya ingin konsultasi. Tujuan: ", "stAbroad": "masih di luar negeri", "stIn": "sudah di Indonesia", "f0": "Halo Visaku, saya ingin berkonsultasi.", "fName": "Nama", "fNat": "Kewarganegaraan", "fSvc": "Layanan", "fPos": "Posisi saat ini", "fMail": "Email", "fMsg": "Pesan"}};</script>
-<script src="../js/search-index.js?v=cefff9af-202611302017"></script>
-<script src="../js/main.js?v=cefff9af"></script>
+<script src="../js/search-index.js?v=681311d4-202612130830"></script>
+<script src="../js/main.js?v=681311d4"></script>
 <script>document.querySelectorAll('.vsk-yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 </body></html>

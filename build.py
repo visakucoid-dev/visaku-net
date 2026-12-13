@@ -385,17 +385,80 @@ def cmp_table():
 
 
 # ----------------------------------------------------------------- BAR VISAKU (header atas & footer bawah)
-def vsk_header():
-    menu = [("https://visaku.id/landing/index.html", "Home", "Home"),
-            ("https://visaku.id/pnbp/app.html", "PNBP", "PNBP"),
-            ("https://visaku.id/visa-luar-negeri/index.html", "Visa luar negeri", "Outbound visa"),
-            ("https://visaku.id/jasa-pendirian-usaha/index.html", "Pendirian Usaha", "Business setup"),
+VSK_MENU = [("https://visaku.id", "Home", "Home"),
             ("https://visaku.id/kbli-2025/index.html", "KBLI 2025", "KBLI 2025"),
-            ("https://visaku.id/social/index.html", "Social Event", "Social Event"),
-            ("https://visaku.id/map/index.html", "WNA Map", "WNA Map"),
-            ("https://visaku.id/housing/index.html", "Huni Housing", "Huni Housing")]
-    items = "".join(f'<li><a href="{u}">{tr(a, b)}</a></li>' for u, a, b in menu)
-    return f"""<!-- Header Visaku -->
+            ("https://visaku.id/social/index.html", "Social", "Social"),
+            ("https://visaku.id/map/index.html", "Map", "Map"),
+            ("https://visaku.id/housing/index.html", "Housing", "Housing"),
+            ("https://visaku.id/shop/", "Shop", "Shop"),
+            ("https://visaku.id/my-account/", "Account", "Account")]
+VSK_CART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h2.7l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.5-6.6H6.2"></path></svg>'
+VSK_SCRIPT = r"""<script>
+  /* Satu skrip untuk: link satu tab, menu aktif otomatis, tinggi bar, dan status akun Visaku (Supabase). */
+  (function () {
+    var h = document.querySelector('.vsk-header');
+    if (!h) return;
+
+    /* Plugin SEO/WordPress sering menambah target="_blank": paksa semua link bar ini buka di tab yang sama */
+    h.querySelectorAll('a').forEach(function (a) {
+      function sameTab() { a.removeAttribute('target'); a.removeAttribute('rel'); }
+      sameTab();
+      a.addEventListener('click', sameTab, true);
+    });
+
+    /* tinggi bar dipakai header lain agar tidak saling menimpa saat gulir */
+    function setH() { document.documentElement.style.setProperty('--vsk-h', h.offsetHeight + 'px'); }
+    setH();
+    window.addEventListener('resize', setH);
+
+    /* menu aktif sesuai halaman yang dibuka */
+    h.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    var path = location.pathname.replace(/index\.html$/, ''), host = location.hostname.replace(/^www\./, ''), best = null, bestLen = -1;
+    h.querySelectorAll('.vsk-left a').forEach(function (a) {
+      var u; try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname.replace(/^www\./, '') !== host) return;
+      var p = u.pathname.replace(/index\.html$/, '');
+      var hit = p === '/' ? path === '/' : (path === p || path.indexOf(p) === 0);
+      if (a.classList.contains('vsk-cart') && /^\/checkout/.test(path)) hit = true;
+      if (/\/my-account\/$/.test(p) && /^\/housing\//.test(path)) hit = false;
+      if (hit && p.length > bestLen) { best = a; bestLen = p.length; }
+    });
+    if (best) best.setAttribute('aria-current', 'page');
+    h.querySelectorAll('.vsk-right a').forEach(function (a) {
+      try { if (new URL(a.href).hostname.replace(/^www\./, '') === host) a.setAttribute('aria-current', 'page'); } catch (e) {}
+    });
+
+    /* akun: satu login Supabase yang sama untuk semua halaman di visaku.id (localStorage satu origin) */
+    var acct = h.querySelector('.vsk-left a[href$="/my-account/"], .vsk-left a.vsk-acct');
+    function updateAcct() {
+      if (!acct) return;
+      var sess = null;
+      try { sess = JSON.parse(localStorage.getItem('sb-rerfjzcpmmwqzufzclsx-auth-token') || 'null'); } catch (e) {}
+      var home = 'https://visaku.id/member/';
+      acct.classList.add('vsk-acct');
+      if (sess && sess.access_token && sess.user) {
+        var meta = sess.user.user_metadata || {};
+        acct.textContent = '@' + (meta.username || 'akun');
+        acct.href = home;
+        acct.title = 'Akun Visaku';
+      } else {
+        acct.textContent = 'Masuk';
+        acct.href = home + (host === 'visaku.id' && !/^\/member\//.test(location.pathname) ? '?next=' + encodeURIComponent(location.pathname + location.search) : '');
+        acct.title = 'Masuk atau daftar akun Visaku';
+      }
+    }
+    updateAcct();
+    window.vskUpdateAccount = updateAcct;
+    window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('sb-rerfjzcpmmwqzufzclsx') === 0) updateAcct(); });
+  })();
+</script>"""
+
+
+def vsk_header():
+    items = "".join(f'<li><a href="{u}">{tr(a, b)}</a></li>' for u, a, b in VSK_MENU)
+    cart = (f'<li><a class="vsk-cart" href="https://visaku.id/cart/" aria-label="{tr("Keranjang", "Cart")}" title="{tr("Keranjang", "Cart")}">'
+            f'{VSK_CART_SVG}<span class="vsk-cart-t">{tr("Keranjang", "Cart")}</span></a></li>')
+    return f"""<!-- Header Visaku: bar hijau, menu sama di semua situs Visaku -->
 <header class="vsk-header">
   <div class="vsk-bar">
     <div class="vsk-bar__in">
@@ -403,13 +466,14 @@ def vsk_header():
       <label for="vsk-toggle" class="vsk-burger" aria-hidden="true"><i></i></label>
       <div class="vsk-panel">
         <div class="vsk-left">
-          <ul class="vsk-list" aria-label="Menu">{items}</ul>
+          <ul class="vsk-list" aria-label="Menu">{items}{cart}</ul>
         </div>
         <div class="vsk-right">{vsk_domains("vsk-list")}</div>
       </div>
     </div>
   </div>
-</header>"""
+</header>
+""" + VSK_SCRIPT
 
 
 def vsk_domains(cls):
