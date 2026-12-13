@@ -485,18 +485,41 @@ def vsk_domains(cls):
     return f'<ul class="{cls}" aria-label="{tr("Domain Visaku", "Visaku domains")}">{lis}</ul>'
 
 
+VSK_FOOT_SCRIPT = r"""<script>
+(function () {
+  /* tandai halaman dan domain yang sedang dibuka di footer */
+  var path = location.pathname.replace(/index\.html$/, ''), host = location.hostname.replace(/^www\./, '');
+  Array.prototype.forEach.call(document.querySelectorAll('.vsk-footer'), function (f) {
+    Array.prototype.forEach.call(f.querySelectorAll('[aria-current]'), function (a) { a.removeAttribute('aria-current'); });
+    var best = null, bl = -1;
+    Array.prototype.forEach.call(f.querySelectorAll('.vsk-footer__col a'), function (a) {
+      var u; try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname.replace(/^www\./, '') !== host) return;
+      var p = u.pathname.replace(/index\.html$/, '');
+      var hit = p === '/' ? path === '/' : (path === p || path.indexOf(p) === 0);
+      if (hit && p.length > bl) { best = a; bl = p.length; }
+    });
+    if (best) best.setAttribute('aria-current', 'page');
+    Array.prototype.forEach.call(f.querySelectorAll('.is-inline a'), function (a) {
+      try { if (new URL(a.href).hostname.replace(/^www\./, '') === host) a.setAttribute('aria-current', 'page'); } catch (e) {}
+    });
+  });
+})();
+</script>"""
+
+
 def vsk_footer():
     def col(label, aria, links):
         lis = "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in links)
         return f'<nav class="vsk-footer__col" aria-label="{aria}"><span class="vsk-footer__label">{label}</span><ul class="vsk-footer__list">{lis}</ul></nav>'
     layanan = col(tr("Layanan", "Services"), tr("Layanan", "Services"), [
-        ("https://visaku.id/pnbp/app.html", "PNBP"),
-        ("https://visaku.id/visa-luar-negeri/index.html", tr("Visa luar negeri", "Outbound visa")),
-        ("https://visaku.id/jasa-pendirian-usaha/index.html", tr("Pendirian Usaha", "Business setup")),
-        ("https://visaku.id/kbli-2025/index.html", "KBLI 2025")])
+        ("https://visaku.id/kbli-2025/index.html", "KBLI 2025"),
+        ("https://visaku.id/shop/", "Shop"),
+        ("https://visaku.id/cart/", tr("Keranjang", "Cart")),
+        ("https://visaku.id/member/", tr("Akun", "Account"))])
     komunitas = col("Community", "Community", [
         ("https://visaku.id/social/index.html", "Social Event"), ("https://visaku.id/map/index.html", "WNA Map"),
-        ("https://visaku.id/housing/index.html", "Huni Housing"), ("https://visaku.id/wiki/index.html", "Wiki")])
+        ("https://visaku.id/housing/index.html", "Housing"), ("https://visaku.id/wiki/index.html", "Wiki")])
     bantuan = col(tr("Bantuan", "Help"), tr("Bantuan", "Help"), [
         ("https://visaku.id/kitas-affiliate/index.html", "Kitas Affiliate"), ("https://visaku.id/visa-affiliate/index.html", "Visa Affiliate"),
         ("https://visaku.id/faq/index.html", "FAQ"), ("https://visaku.id/ads/visaku-company-profile-2026.pdf", "Compro")])
@@ -505,7 +528,7 @@ def vsk_footer():
 <div class="vsk-footer__in">
 <div class="vsk-footer__top">
 <div class="vsk-footer__brand">
-<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-footer.png")}" alt="VISAKU" width="150" height="43" loading="lazy"></a>
+<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-footer-color.png")}" alt="VISAKU" width="150" height="43" loading="lazy"></a>
 <p class="vsk-footer__about">{tr("Informasi dan layanan keimigrasian, perizinan, dan pendirian usaha untuk warga negara asing di Indonesia.", "Immigration information and services, permits and business setup for foreign nationals in Indonesia.")}</p>
 </div>
 {layanan}{komunitas}{bantuan}
@@ -519,7 +542,7 @@ def vsk_footer():
 <a class="vsk-footer__totop" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false;" aria-label="{tr("Kembali ke atas", "Back to top")}">&uarr; {tr("Ke atas", "Back to top")}</a>
 </div>
 </div>
-</footer>"""
+</footer>""" + VSK_FOOT_SCRIPT
 
 
 # ----------------------------------------------------------------- NEWS (otomatis dari data/news.json)

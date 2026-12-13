@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=681311d4">
-<link rel="stylesheet" href="../css/vsk.css?v=681311d4">
+<link rel="stylesheet" href="../css/style.css?v=9c74da7f">
+<link rel="stylesheet" href="../css/vsk.css?v=9c74da7f">
 </head>
 <body>
 <!-- Header Visaku: bar hijau, menu sama di semua situs Visaku -->
@@ -185,10 +185,10 @@
 <div class="vsk-footer__in">
 <div class="vsk-footer__top">
 <div class="vsk-footer__brand">
-<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="../assets/logo-footer.png" alt="VISAKU" width="150" height="43" loading="lazy"></a>
+<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="../assets/logo-footer-color.png" alt="VISAKU" width="150" height="43" loading="lazy"></a>
 <p class="vsk-footer__about">Immigration information and services, permits and business setup for foreign nationals in Indonesia.</p>
 </div>
-<nav class="vsk-footer__col" aria-label="Services"><span class="vsk-footer__label">Services</span><ul class="vsk-footer__list"><li><a href="https://visaku.id/pnbp/app.html">PNBP</a></li><li><a href="https://visaku.id/visa-luar-negeri/index.html">Outbound visa</a></li><li><a href="https://visaku.id/jasa-pendirian-usaha/index.html">Business setup</a></li><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li></ul></nav><nav class="vsk-footer__col" aria-label="Community"><span class="vsk-footer__label">Community</span><ul class="vsk-footer__list"><li><a href="https://visaku.id/social/index.html">Social Event</a></li><li><a href="https://visaku.id/map/index.html">WNA Map</a></li><li><a href="https://visaku.id/housing/index.html">Huni Housing</a></li><li><a href="https://visaku.id/wiki/index.html">Wiki</a></li></ul></nav><nav class="vsk-footer__col" aria-label="Help"><span class="vsk-footer__label">Help</span><ul class="vsk-footer__list"><li><a href="https://visaku.id/kitas-affiliate/index.html">Kitas Affiliate</a></li><li><a href="https://visaku.id/visa-affiliate/index.html">Visa Affiliate</a></li><li><a href="https://visaku.id/faq/index.html">FAQ</a></li><li><a href="https://visaku.id/ads/visaku-company-profile-2026.pdf">Compro</a></li></ul></nav>
+<nav class="vsk-footer__col" aria-label="Services"><span class="vsk-footer__label">Services</span><ul class="vsk-footer__list"><li><a href="https://visaku.id/kbli-2025/index.html">KBLI 2025</a></li><li><a href="https://visaku.id/shop/">Shop</a></li><li><a href="https://visaku.id/cart/">Cart</a></li><li><a href="https://visaku.id/member/">Account</a></li></ul></nav><nav class="vsk-footer__col" aria-label="Community"><span class="vsk-footer__label">Community</span><ul class="vsk-footer__list"><li><a href="https://visaku.id/social/index.html">Social Event</a></li><li><a href="https://visaku.id/map/index.html">WNA Map</a></li><li><a href="https://visaku.id/housing/index.html">Housing</a></li><li><a href="https://visaku.id/wiki/index.html">Wiki</a></li></ul></nav><nav class="vsk-footer__col" aria-label="Help"><span class="vsk-footer__label">Help</span><ul class="vsk-footer__list"><li><a href="https://visaku.id/kitas-affiliate/index.html">Kitas Affiliate</a></li><li><a href="https://visaku.id/visa-affiliate/index.html">Visa Affiliate</a></li><li><a href="https://visaku.id/faq/index.html">FAQ</a></li><li><a href="https://visaku.id/ads/visaku-company-profile-2026.pdf">Compro</a></li></ul></nav>
 </div>
 <div class="vsk-footer__bottom">
 <div>
@@ -199,7 +199,27 @@
 <a class="vsk-footer__totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="Back to top">&uarr; Back to top</a>
 </div>
 </div>
-</footer>
+</footer><script>
+(function () {
+  /* tandai halaman dan domain yang sedang dibuka di footer */
+  var path = location.pathname.replace(/index\.html$/, ''), host = location.hostname.replace(/^www\./, '');
+  Array.prototype.forEach.call(document.querySelectorAll('.vsk-footer'), function (f) {
+    Array.prototype.forEach.call(f.querySelectorAll('[aria-current]'), function (a) { a.removeAttribute('aria-current'); });
+    var best = null, bl = -1;
+    Array.prototype.forEach.call(f.querySelectorAll('.vsk-footer__col a'), function (a) {
+      var u; try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname.replace(/^www\./, '') !== host) return;
+      var p = u.pathname.replace(/index\.html$/, '');
+      var hit = p === '/' ? path === '/' : (path === p || path.indexOf(p) === 0);
+      if (hit && p.length > bl) { best = a; bl = p.length; }
+    });
+    if (best) best.setAttribute('aria-current', 'page');
+    Array.prototype.forEach.call(f.querySelectorAll('.is-inline a'), function (a) {
+      try { if (new URL(a.href).hostname.replace(/^www\./, '') === host) a.setAttribute('aria-current', 'page'); } catch (e) {}
+    });
+  });
+})();
+</script>
 
 <div class="drawer" id="drawer"><div class="drawer-panel">
   <div class="drawer-top"><img src="../assets/logo.png" alt="Visaku" height="38" style="height:38px;width:auto"><button class="icon-btn" data-close-drawer aria-label="Close menu"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -214,7 +234,7 @@
   <div class="palette-list" id="palette-list"></div>
 </div></div>
 <script>window.VISAKU={"base": "../en/", "assetBase": "../", "wa": "6287811021198", "s": {"noRes": "No results for", "noResTail": "Try another word or contact us on WhatsApp.", "docs": "documents ready", "of": "of", "q1": "What is your purpose of stay in Indonesia?", "q2": "Where are you now?", "q3": "Recommendations for you", "abroad": "I am still abroad", "inid": "I am already in Indonesia", "back": "← Back", "restart": "Start over", "waBtn": "Free consultation via WhatsApp", "hello": "Hello Visaku, I would like a consultation. Purpose: ", "stAbroad": "still abroad", "stIn": "already in Indonesia", "f0": "Hello Visaku, I would like a consultation.", "fName": "Name", "fNat": "Nationality", "fSvc": "Service", "fPos": "Current location", "fMail": "Email", "fMsg": "Message"}};</script>
-<script src="../js/search-index-en.js?v=681311d4-202612131402"></script>
-<script src="../js/main.js?v=681311d4"></script>
+<script src="../js/search-index-en.js?v=9c74da7f-202612131407"></script>
+<script src="../js/main.js?v=9c74da7f"></script>
 <script>document.querySelectorAll('.vsk-yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 </body></html>
