@@ -35,11 +35,11 @@ FOREIGN = re.compile(r"wna|orang asing|asing|foreign|expat|turis|wisatawan|tou
 SOCIAL = re.compile(r"facebook|instagram|tiktok|youtube|twitter|reddit|pinterest|linkedin|whatsapp|telegram|^x$", re.I)
 URLISH = re.compile(r"https?://|www\.|tinyurl|bit\.ly|t\.co/", re.I)
 INDO = re.compile(r"indonesia|bali\b|jakarta|batam|lombok|surabaya|bandung|yogya|jogja|labuan bajo|nusa |ubud|canggu|sulawesi|papua|kalimantan|sumatra|jawa\b|java\b|ditjen|imigrasi|nusantara|\bikn\b|\bkitas\b|\bkitap\b|\bitas\b|\bitap\b|rptka|\bwna\b", re.I)
-OTHER = re.compile(r"korea|filipina|philippin|portugal|thailand|thai\b|malaysia|singapura|singapore|vietnam|jepang|japan|australia|amerika|inggris|\buk\b|schengen|eropa|europe|china|tiongkok|\bindia\b|dubai|\buae\b|spanyol|spain|greece|yunani|turkey|turki|canada|kanada|mexico|brazil|new zealand|selandia", re.I)
+OTHER = re.compile(r"korea|korsel|filipina|philippin|portugal|thailand|thai\b|malaysia|singapura|singapore|vietnam|jepang|japan|australia|amerika|inggris|\buk\b|schengen|eropa|europe|china|tiongkok|\bindia\b|dubai|\buae\b|spanyol|spain|greece|yunani|turkey|turki|canada|kanada|mexico|brazil|new zealand|selandia", re.I)
 TRUSTED_EN = re.compile(r"antara|jakarta (post|globe)|bali (times|sun)|indo bali|coconuts|tempo|kompas|detik|voi\b|imigrasi|kemenkumham|kemenko|cnbc indonesia|the bali|bisnis", re.I)
 
 
-OUTBOUND = re.compile(r"turis indonesia|wisatawan indonesia|warga indonesia|indonesian (tourists?|travell?ers|citizens|passport)|bagi (warga|turis|wisatawan) indonesia|paspor indonesia", re.I)
+OUTBOUND = re.compile(r"turis (indonesia|ri)\b|wisatawan (indonesia|ri)\b|warga (indonesia|ri)\b|korsel|indonesian (tourists?|travell?ers|citizens|passport)|bagi (warga|turis|wisatawan) indonesia|paspor indonesia", re.I)
 
 
 def usable(it):

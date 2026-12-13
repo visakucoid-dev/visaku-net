@@ -58,14 +58,32 @@ def words(t):
     return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 3}
 
 
+def stems(t):
+    """Akar kata kasar (6 huruf, awalan di- dibuang) agar 'deportasi' dan 'dideportasi' dianggap sama."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", t.lower()):
+        if len(w) <= 3:
+            continue
+        if w.startswith("di") and len(w) > 6:
+            w = w[2:]
+        elif w.startswith("ber") and len(w) > 7:
+            w = w[3:]
+        out.add(w[:6])
+    return out
+
+
 def similar(it, merged):
-    """Buang berita kembar (judul sangat mirip dari media berbeda)."""
-    a = words(it["t"])
+    """Buang berita kembar (judul sangat mirip dari media berbeda, termasuk kejadian yang sama)."""
+    a, sa = words(it["t"]), stems(it["t"])
     for o in merged[:80]:
         if o["l"] != it["l"]:
             continue
         b = words(o["t"])
         if a and b and len(a & b) / len(a | b) >= 0.55:
+            return True
+        sb = stems(o["t"])
+        inter = len(sa & sb)
+        if inter >= 3 and sa and sb and inter / min(len(sa), len(sb)) >= 0.5:
             return True
     return False
 
