@@ -430,6 +430,7 @@ VSK_SCRIPT = r"""<script>
 
     /* akun: satu login Supabase yang sama untuk semua halaman di visaku.id (localStorage satu origin) */
     var acct = h.querySelector('.vsk-left a[href$="/my-account/"], .vsk-left a.vsk-acct');
+    function setAcct() { if (!acct.querySelector('svg')) acct.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"></path></svg><span>Account</span>'; }
     function updateAcct() {
       if (!acct) return;
       var sess = null;
@@ -438,11 +439,12 @@ VSK_SCRIPT = r"""<script>
       acct.classList.add('vsk-acct');
       if (sess && sess.access_token && sess.user) {
         var meta = sess.user.user_metadata || {};
-        acct.textContent = '@' + (meta.username || 'akun');
+        setAcct();
+        var uname = '@' + (meta.username || 'akun');
         acct.href = home;
-        acct.title = 'Akun Visaku';
+        acct.title = 'Akun Visaku ' + uname;
       } else {
-        acct.textContent = 'Masuk';
+        setAcct();
         acct.href = home + (host === 'visaku.id' && !/^\/member\//.test(location.pathname) ? '?next=' + encodeURIComponent(location.pathname + location.search) : '');
         acct.title = 'Masuk atau daftar akun Visaku';
       }

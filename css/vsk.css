@@ -45,6 +45,8 @@
   .vsk-cart svg { display: block; width: 18px; height: 18px; flex: 0 0 auto; }
   .vsk-cart-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+  .vsk-header a.vsk-acct { display: inline-flex; align-items: center; gap: 7px; }
+  .vsk-acct svg { display: block; width: 17px; height: 17px; flex: 0 0 auto; }
   .vsk-toggle { display: none !important; }
   .vsk-header .vsk-burger { display: none !important; }
 
