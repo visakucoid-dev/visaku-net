@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-14 09:00 UTC",
+ "updated": "2026-12-14 14:25 UTC",
  "items": [
+  {
+   "t": "Kantongi ITAS Investor tapi Tak Berinvestasi, Dua WN Pakistan Dideportasi dari Bekasi",
+   "s": "Online Bekasi",
+   "d": "2026-12-14",
+   "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQLWxNM3NZWXJEUGVmTTByb3c3SGpRWlI0dXdJS2ZaMEtCbzVWS1c5S1Bsb1ZzZ2ZHRWdNUkZ2eDBXN05ZQkxNRjAyZ0pkUnMzSmlSblo1WURLeFhmT0VSN3B2WVJYX0h3Z045dHdJZVdTRkZ1d0Y4clpHVktRQW12bkNVTEtWV2dBRFIxMy14YTFSSTRxX2hoWnpPU0cyVDFvTmxtQXdDQ2YtOGZiTUF0M0s0WVNramJqM3B2RWRB?oc=5",
+   "l": "id",
+   "tp": [
+    "kitas",
+    "overstay"
+   ]
+  },
   {
    "t": "Imigrasi Makassar Deportasi Dua WNA Tiongkok, Salahgunakan Visa Kunjungan untuk Bekerja",
    "s": "Rakyat Sulsel",
@@ -24,6 +35,16 @@
    ]
   },
   {
+   "t": "Kantor Imigrasi Karawang Resmikan SIAGA KARAWANG, Perkuat Sinergi Pengawasan Orang Asing Berbasis Data",
+   "s": "Imigrasi Karawang",
+   "d": "2026-12-14",
+   "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOMDFMN3JkekxKUGI1VkNESjFDNFhvN2hRWEdzRGNkMzhiSHktckkzMEtrcXV2VWJOOHJzTEVDdFhVU1I0dGdvRFQwXzVPUnd6QWtWdU43eEdDTWdPcndOVW1qZTE4eDhabjhJNmJYZzViLVc2dmc4M1pPOXNYclBVaHNLZ1RDRWNMSzZBSTlzaGx3ZEtIMU5qdjl4aENiTXdKaHg4a2JwLUx4bFA1NjdNYW5FTnpKRzN1aWxFdTlFZEFxZDlVbWFFWjcxUVJfTlk?oc=5",
+   "l": "id",
+   "tp": [
+    "imigrasi"
+   ]
+  },
+  {
    "t": "BIN Ditantang Perkuat Deteksi Dini, Sudahkah Sistem Naturalisasi Indonesia Terlindungi dari Penyalahgunaan? - Poros Jakarta",
    "s": "Poros Jakarta",
    "d": "2026-12-14",
@@ -41,18 +62,6 @@
    "l": "id",
    "tp": [
     "warga"
-   ]
-  },
-  {
-   "t": "Imigrasi Bekasi Deportasi Dua WN Pakistan Penyalahguna ITAS Investor di Cikarang Utara",
-   "s": "Go Bekasi",
-   "d": "2026-12-13",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRjV4RW5FZTk4NGdQeWJpMEdPUjZ2azJKcHFyTW9rNFJWdW9FR0ZRUmxLYUxaN1g2dnQ4NHhHOEt6Z0IxTDQ4ZnpKTFZYblBnWnJYLVlGRDd5TVVDQjRoM0J5Slk0bWNGdklEYVp4VUU0d0tONFRYSXkyanZhRTBFQjg0OXh2Vkd3U29mam91S21veG1Ec3JwbHNjQURDRkpnc0FqSDRjbk9VcGF1MkdqWjE2ei1MWXBleFE?oc=5",
-   "l": "id",
-   "tp": [
-    "kitas",
-    "overstay",
-    "imigrasi"
    ]
   },
   {
@@ -241,16 +250,6 @@
    ]
   },
   {
-   "t": "Imigrasi Kalbar Tindak 230 WNA yang Melanggar Ketentuan Keimigrasian Sepanjang 2026",
-   "s": "Beritakita.id",
-   "d": "2026-12-09",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXlOMjBNOXNRZzliN25UNDdmLU0xZkxLUi1mckNDYUtoVHFLbjYzeUJ2eUVWV3FRbmZwRjM3X05icnlEUmlRaEhUeUhWRmVzZlJWd3pqdU81Zm1mbGk2bV9kNGw1TGg5dHdKaXMxMUFnUXd6T2lIRzM4VVJEcjl1MTBuWEJrRzh5dVgtNzhHR1g1Q09feGkySmtveWpjNm1Tb2dsRFdDNTFmRjJWZUJUd29RV1ZwQQ?oc=5",
-   "l": "id",
-   "tp": [
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Kemnaker Perketat Pengawasan Layanan Penggunaan Tenaga Kerja Asing",
    "s": "Media Nikel Indonesia",
    "d": "2026-12-09",
@@ -278,6 +277,16 @@
    "l": "id",
    "tp": [
     "overstay"
+   ]
+  },
+  {
+   "t": "Imigrasi Kalbar Tindak 230 WNA yang Melanggar Ketentuan Keimigrasian Sepanjang 2026",
+   "s": "Beritakita.id",
+   "d": "2026-12-09",
+   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXlOMjBNOXNRZzliN25UNDdmLU0xZkxLUi1mckNDYUtoVHFLbjYzeUJ2eUVWV3FRbmZwRjM3X05icnlEUmlRaEhUeUhWRmVzZlJWd3pqdU81Zm1mbGk2bV9kNGw1TGg5dHdKaXMxMUFnUXd6T2lIRzM4VVJEcjl1MTBuWEJrRzh5dVgtNzhHR1g1Q09feGkySmtveWpjNm1Tb2dsRFdDNTFmRjJWZUJUd29RV1ZwQQ?oc=5",
+   "l": "id",
+   "tp": [
+    "imigrasi"
    ]
   },
   {
@@ -385,16 +394,6 @@
    ]
   },
   {
-   "t": "WNA Diduga Bekerja di PT Jalahan Batu Bara Prima Labura, Imigrasi dan Disnaker Didesak Turun Tangan",
-   "s": "UtamaNews",
-   "d": "2026-12-07",
-   "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNeVdsU0JERTV0R19JZ0dLUUVsc216TWdLRWVORnNtcUloQ1ZHbUFndHpHQ3daaGt1QjVJMGhycFlVS1RJWndUVFRHMUhtQ1BkTHBtUXJJeHlNUF9VNnFUSVVNVG51bl9YY3hoSmxBb0gwVHBxa0p3UGphVTJ0cEo1Ni0tencybG1VYms5aUlzQjdObzQxN3N0R0R0UUQtem1uYlJoRXh5RlBibnZBVG1HSE8yZDZ6eTJSQlZaVHBkYVdESWppbE9qc3JzSXRaQQ?oc=5",
-   "l": "id",
-   "tp": [
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Wacana Dwikewarganegaraan Menguat, WNI Berpeluang Miliki Dua Kewarganegaraan",
    "s": "kepripedia.com",
    "d": "2026-12-07",
@@ -402,6 +401,16 @@
    "l": "id",
    "tp": [
     "warga"
+   ]
+  },
+  {
+   "t": "WNA Diduga Bekerja di PT Jalahan Batu Bara Prima Labura, Imigrasi dan Disnaker Didesak Turun Tangan",
+   "s": "UtamaNews",
+   "d": "2026-12-07",
+   "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNeVdsU0JERTV0R19JZ0dLUUVsc216TWdLRWVORnNtcUloQ1ZHbUFndHpHQ3daaGt1QjVJMGhycFlVS1RJWndUVFRHMUhtQ1BkTHBtUXJJeHlNUF9VNnFUSVVNVG51bl9YY3hoSmxBb0gwVHBxa0p3UGphVTJ0cEo1Ni0tencybG1VYms5aUlzQjdObzQxN3N0R0R0UUQtem1uYlJoRXh5RlBibnZBVG1HSE8yZDZ6eTJSQlZaVHBkYVdESWppbE9qc3JzSXRaQQ?oc=5",
+   "l": "id",
+   "tp": [
+    "imigrasi"
    ]
   },
   {
@@ -477,7 +486,7 @@
   },
   {
    "t": "Pakai Visa Izin Tinggal Kunjungan, 2 WN China Malah Jadi Tukang Bangunan di Bali lalu Dideportasi - kumparan.com",
-   "s": "kumparan",
+   "s": "Kumparan.com",
    "d": "2026-12-06",
    "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPaS0zZnBGblV5V0JrYVp0YzJJbldCNXZmbnJkZWpRQ2I1YllnT3ZEdUVvOTJrVllGSmRJWmgtRm1WMWZkMmpTX1I0NkZuYXlHSkNGN2F1V2pQSWprck5QMnJKbmlNS3hNZE82cVZ0T2R2a25sVHBTRE1oYWFxUm5RMng0QlVndGJuSnZLOGU3V0E1TVBRYlRqSFk4eUdMWGV4eTBzcVNHV3FFSDB4UndZeFZIM0pVcVRCTXZDTE5xbDV0NzRvVzVEZ3VLSl9tdjFwMVRyV0Uza2VSd9IB4gFBVV95cUxQem5Kck5DNVR1UWx6bkZfYlhreHQ1dDJQRHFWMWt2OTRlSjc5OWVkdXV2RVlOamFmVVVSbmJPVkNtQVhCY1lyejVIMmRWMXEwZlEzcU9GUEt1dUFENS1ET1FsNV85OERjclowYTJrQWRvZTFSTzFaVjJGYlFwVk1jQS1EWnhnb01jN1lvR3k1Zl9NdUhuVUJZTWhrT2FUY1RJRG9JQzctRUo2QmRrazZFdU85NlZtT2JuUnRZX3BFYmtkaTRJZkp2emlLLWZleDFJaktscEJvNVNQNjZIVzFPdEhB?oc=5",
    "l": "id",
@@ -835,6 +844,26 @@
    ]
   },
   {
+   "t": "Silmy Karim Klaim Hapus Ancaman \"Overstay\" bagi WNA yang Urus Izin Tinggal",
+   "s": "Kompas.com",
+   "d": "2026-11-26",
+   "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWGtjVHVFekpmRkt3WUNnSERSODk2V0E1enl0V3ZFcWNHblh0eVZNTW5USjJxQVRQeHExRDFYak0zYVQwemE0dDZzUnRhT1V2dVF3emJ3dVdHdmlGeDAwQ2tndVVSUXhYRkxVaDdSdG4xYTBDUGxsNGNycERvODExLWpORGJVQVp3WXBjZjZzQ2NMbHJ2UjJncC12ZnIzUFdRbEJPSkVFdTVyNHAzV3FPSXNrVmdMb180Yy16QUpXQWh3VE8tOGp6UGNXMzRSQnM?oc=5",
+   "l": "id",
+   "tp": [
+    "overstay"
+   ]
+  },
+  {
+   "t": "Silmy Karim Bantah Ada Ancaman Overstay Pengurusan Izin Tinggal WNA",
+   "s": "detikNews",
+   "d": "2026-11-26",
+   "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTmgtNkxWMHBnMktkb19aeTJNeFlON0U2SzBQdW9HUVhQZndKbE1tanU0YVRJZ2dLa2FfNHF3ZHFmR2dwbGJQWmRmd1RjMXZUdG5vVHRuVnRiamJBbXpOWGpCeVhRejdER1JYUTh1TUtRbGU5Z2RtOHFxRE1UOXlNYndNWDVKb3BjVXlRZ1BHR0ZRM21vcEhXQk5xMERaaFRqdkZ2VTlFemFyX3PSAbABQVVfeXFMTklDYTl2bF8wdVV0bVVHZXBNOG85Wml2YmZqQmdpbGo3RXpzR3lMdW93T3dYdlJqSTBDQ0dNZGlLZUkxS0VyS1dGYWk1eng4d1ZDZkZEd2tqekJsOHhPUmNnTUNDTkQ3MHNrLVpQMFhHdEJvQ2Q2elJpVlFMV0FnOFdqUVFkRkhwM1ViM1JrbXdNN0g4YVBpZVM3ZnFyTkxUQjl5OHlEa3VBaTZyZGF0eWU?oc=5",
+   "l": "id",
+   "tp": [
+    "overstay"
+   ]
+  },
+  {
    "t": "Saksi di Kasus Silmy Karim Ungkap Risiko Overstay WNA Rp 1 Juta per Hari",
    "s": "Kompas.com",
    "d": "2026-11-26",
@@ -925,6 +954,17 @@
    ]
   },
   {
+   "t": "16 WNA di Lingkungan Proyek PSN Sanggau Dideportasi, Imigrasi Tegaskan Pengawasan Tetap Berlaku",
+   "s": "Pontianak Post",
+   "d": "2026-11-24",
+   "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQV05YTkpNT1FMWnV0N0VlSzhNSjR2U2NUR3BaLVhEUC13SkNwLW9RZXZQdS1RU0tuSG1pUFRmNmVQcWJzN3hyTHFaZW9keVVGSUQwQ0NGd3NPOUMxbEEyWWNfZEZGbVhvZTVFNHdiM2dXdnNiaVppaEFaMTNMbGxhUHdSU2xWTm9xemdEZWROdkZqUHcxcE9IQ3VHRDJESWZPWm9yTFA5WjBqQ2VXU2FET0JjajFZY1FtdDkxWUZOY2pwVmEwRlhQVXVBMkU3azBlMzc3SnhUWWN6RE5QbUItVNIB5gFBVV95cUxPaVNHcGpyS19YV2VTUTB0a1lDblBVNTJZZG11dWkxeDJrVHFCb2hvSUJydHVYQlExTDEyb2JvQXAzb3hlMG9XWEk2OHI2UFZjVE05aGNjTEV3R0JZZUJoYkpqMUpOTDU5V2hWcnF4Y2psdFJBS2VoZzRFV04wbldKYXZ6VGZRakdoTXMwaTJYbU9YRnBrN0lZTmtGRXJ1ZHdnRTF1UHZTWk03Si1NaDR6d0M2OXY1a2hXOEFfMGlZSHJsOXl0cUZBdHFhSTZaYm8zNUJiUm9RTGFDSmpsNlpuY1RHM3hfUQ?oc=5",
+   "l": "id",
+   "tp": [
+    "overstay",
+    "imigrasi"
+   ]
+  },
+  {
    "t": "Pengawasan TKA di Proyek Smelter Sanggau Jadi Sorotan, Imigrasi Ungkap 18 Deportasi",
    "s": "faktakalbar",
    "d": "2026-11-24",
@@ -957,17 +997,6 @@
    ]
   },
   {
-   "t": "16 WNA di Lingkungan Proyek PSN Sanggau Dideportasi, Imigrasi Tegaskan Pengawasan Tetap Berlaku",
-   "s": "Pontianak Post",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQV05YTkpNT1FMWnV0N0VlSzhNSjR2U2NUR3BaLVhEUC13SkNwLW9RZXZQdS1RU0tuSG1pUFRmNmVQcWJzN3hyTHFaZW9keVVGSUQwQ0NGd3NPOUMxbEEyWWNfZEZGbVhvZTVFNHdiM2dXdnNiaVppaEFaMTNMbGxhUHdSU2xWTm9xemdEZWROdkZqUHcxcE9IQ3VHRDJESWZPWm9yTFA5WjBqQ2VXU2FET0JjajFZY1FtdDkxWUZOY2pwVmEwRlhQVXVBMkU3azBlMzc3SnhUWWN6RE5QbUItVNIB5gFBVV95cUxPaVNHcGpyS19YV2VTUTB0a1lDblBVNTJZZG11dWkxeDJrVHFCb2hvSUJydHVYQlExTDEyb2JvQXAzb3hlMG9XWEk2OHI2UFZjVE05aGNjTEV3R0JZZUJoYkpqMUpOTDU5V2hWcnF4Y2psdFJBS2VoZzRFV04wbldKYXZ6VGZRakdoTXMwaTJYbU9YRnBrN0lZTmtGRXJ1ZHdnRTF1UHZTWk03Si1NaDR6d0M2OXY1a2hXOEFfMGlZSHJsOXl0cUZBdHFhSTZaYm8zNUJiUm9RTGFDSmpsNlpuY1RHM3hfUQ?oc=5",
-   "l": "id",
-   "tp": [
-    "overstay",
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Revisi UU Kewarganegaraan, Batas Usia Pilih Status WNI Jadi 26 Tahun",
    "s": "BeritaSatu.com",
    "d": "2026-11-23",
@@ -988,10 +1017,10 @@
    ]
   },
   {
-   "t": "Imigrasi Cilegon Deportasi 17 WNA China dari Proyek Ciwandan",
-   "s": "Limapagi",
+   "t": "WNA Prancis Dideportasi Imigrasi Bali Usai Siaran Langsung Konten Asusila",
+   "s": "Sudutpandang.id",
    "d": "2026-11-21",
-   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE45ZUd3V3Z6NV9yRmUzcFk2OVVpSDRTLUx3a21VdmIxVldiNzJWNVAzN2NVbEk2aGk1cDVFbGVoTlo4X2tyTEd0eHdTVFVmWWFiX0VReGUtVmNnLVhzRmR3LWJSRHdzUU5SV3Z6RHBaUXpYX2JMM0YxMQ?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTE45WVdkUDFJRENNTVJYdlBBY0ZCeXd3ZXNnYmZUVzRHZVRyMUFiUXdmN0lpUTlJWEhYLWx2WUxhZU9BZHg2VGw5alpIMU8wZmNzQzJBYWhjVEtETlAtWTJ4eV9XaEhRWHVqak5xcjVNSHI0a09SOXdUN1oyRDBvY1lOaHRIZ1lOQmVaejYxcDBxbFMwMUkwdkxtYlVwMzQ?oc=5",
    "l": "id",
    "tp": [
     "overstay",
@@ -999,10 +1028,10 @@
    ]
   },
   {
-   "t": "WNA Prancis Dideportasi Imigrasi Bali Usai Siaran Langsung Konten Asusila",
-   "s": "Sudutpandang.id",
+   "t": "Imigrasi Cilegon Deportasi 17 WNA China dari Proyek Ciwandan",
+   "s": "Limapagi",
    "d": "2026-11-21",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTE45WVdkUDFJRENNTVJYdlBBY0ZCeXd3ZXNnYmZUVzRHZVRyMUFiUXdmN0lpUTlJWEhYLWx2WUxhZU9BZHg2VGw5alpIMU8wZmNzQzJBYWhjVEtETlAtWTJ4eV9XaEhRWHVqak5xcjVNSHI0a09SOXdUN1oyRDBvY1lOaHRIZ1lOQmVaejYxcDBxbFMwMUkwdkxtYlVwMzQ?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE45ZUd3V3Z6NV9yRmUzcFk2OVVpSDRTLUx3a21VdmIxVldiNzJWNVAzN2NVbEk2aGk1cDVFbGVoTlo4X2tyTEd0eHdTVFVmWWFiX0VReGUtVmNnLVhzRmR3LWJSRHdzUU5SV3Z6RHBaUXpYX2JMM0YxMQ?oc=5",
    "l": "id",
    "tp": [
     "overstay",
@@ -1052,17 +1081,6 @@
    ]
   },
   {
-   "t": "WNA Prancis Dideportasi Imigrasi Usai Siarkan Konten Dewasa dari Vila di Uluwatu",
-   "s": "kabarnusa.com",
-   "d": "2026-11-20",
-   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeGhQSWs0WnhteHRVWkluVGxKazBIOVlJZzQwcmMtYkcwMEZBYzRYLXVHUzA4QVBQNFFoSVRmU3V0Z2hwUlRyYUFoVFdSVy0zSnlYdWlmcHZ2TExXWm1Hd1l2aHdvMEFEZnBPM0tfcU9mbXRhdm1tVHFuUGktLXowOHllMUROS1ZhWnFwazFFTURjNFRBWmM4UTZYakhtN3JzbGRlZjJn?oc=5",
-   "l": "id",
-   "tp": [
-    "overstay",
-    "imigrasi"
-   ]
-  },
-  {
    "t": "Bandarlampung perketat pengawasan dokumen TKA",
    "s": "ANTARA News Lampung",
    "d": "2026-11-20",
@@ -1079,6 +1097,17 @@
    "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbHNiMk5lQkhCblV6RG1NZ00wbzZQNTNYZ1hhLXBpeVBVSmxTOGJEWTJSZTl4c00yZUNpSE8xVDdsaS1WcmFxN3FzV2pnZFlqdTc2SUstbktOdTRqa29ERVcwNjlIMndSak5YT0tDVm9qVWFyUzh5cVBKczZPVjExdTVWdl8xR1c3MGNJMzZTMDN1WGFjVXdPRHdwUThyd2loTjlnUjAwVzF0X19rRmc?oc=5",
    "l": "id",
    "tp": [
+    "imigrasi"
+   ]
+  },
+  {
+   "t": "WNA Prancis Dideportasi Imigrasi Usai Siarkan Konten Dewasa dari Vila di Uluwatu",
+   "s": "kabarnusa.com",
+   "d": "2026-11-20",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeGhQSWs0WnhteHRVWkluVGxKazBIOVlJZzQwcmMtYkcwMEZBYzRYLXVHUzA4QVBQNFFoSVRmU3V0Z2hwUlRyYUFoVFdSVy0zSnlYdWlmcHZ2TExXWm1Hd1l2aHdvMEFEZnBPM0tfcU9mbXRhdm1tVHFuUGktLXowOHllMUROS1ZhWnFwazFFTURjNFRBWmM4UTZYakhtN3JzbGRlZjJn?oc=5",
+   "l": "id",
+   "tp": [
+    "overstay",
     "imigrasi"
    ]
   },
@@ -1164,13 +1193,13 @@
    ]
   },
   {
-   "t": "Kerja di Klinik Kecantikan Pakai Visa Kunjungan, WN Armenia Diusir dari Bali",
-   "s": "detikcom",
+   "t": "Sidang Silmy Karim, Bos Biro Jasa Ungkap Pungutan Izin Tinggal TKA Rp1 Juta per Permohonan",
+   "s": "iNews.ID",
    "d": "2026-11-17",
-   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUnhYeXFxSEJYRmVaSlJkQm1KQ0xQRXFtbHNCUHFUT0ctSTNnTWVMbFp2ZmtBS1NmRnBPQmloOUx4R25LeGtsYnVJSFZfa1MyUU13Vnhoc0pCdWJBRU9iVWE5Mkk3RXJLN0dJTWxaU25KWnAzOUY2WDhnM2Fmd0hpRjdpa1JFT2dMRUlsLTJBNUFTWEl6cGpUcWJYQndudW13UHRYTGpmSUtBVk5ObGhVd2czeGhTVTlRNnhmd0dpNnJNTXVNdmk1V1dNONIB0AFBVV95cUxQdjlteUxkMG1XVHRvWS13RVN2V0dQcFNMUU9CNU1Sbk53VWIzWFM3SU5rZ0NsOU1OR1RaYkh0OWRfQUh0U0d3TWN5aHdTMUpLY0hrRGFzbWJHck1wMi1xVFdEd0twMm5CamVqamZXWlpMOElCNkFhMjNmdm82c3p6a0F1Z01sR2NZNC15N04tbjZiZkx1RUVXaWFVLWEtaXVKc0xNTkNMYTJoUlMyakZ6UEdqaTU1RHYtZEtKY184VUxFMXJiSFJMX0pYa0hqR01x?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRlYzWWpDQUYxbkkxemFPTHpsQTZSZ3RSbTE0anNlam9jRHdrOTloZzBFaXhoeEpxYmVBcm9hdkJXY3d0ay1aTmJHWHRMaVRaMFVmanVibW12VHV1cWdtbFJkM2tSQnNjeTc4YlY1LWRseUpaLUZmNURfTmktcVVIcF9ILXRvYmRXWW9YMTNldXUtNjhVTUZ3X0xka1N4Zl84RTlZNnU2OTZBWjJyOXRaenpzcDhwMThGSlBtRUZLVDZwUdIBxwFBVV95cUxNM19abHZfQ1ZCdzhBVnJndUNOelU3NlVKLW5tZ0s2Q1FWWHNDOC1uZ0wyT2NCYUVBWlFUSlRfWFJkVGNfWm1OMlJvSURvdnRGR1c5UTEtVkpqaHhsRnoyejB2ejRWZk1nVnRZX3MtaS1FSmpjcGpfUjJmcnF2QUQzaDVSem8zS3NDblNwMGpBOHJZOFV2UjBFUXNYc0ZPWFQ2Z19xakR5VUhXT1hXSW5TYVhueDFxQlU1MmtXTlVMRVdXYzYzU0RR?oc=5",
    "l": "id",
    "tp": [
-    "voa"
+    "tka"
    ]
   },
   {
@@ -1181,6 +1210,16 @@
    "l": "id",
    "tp": [
     "voa"
+   ]
+  },
+  {
+   "t": "Saksi di Sidang Silmy Karim Sebut TKA Didenda Rp 1 Juta Per Hari Jika Izin Tinggal Kedaluwarsa",
+   "s": "Tribunnews.com",
+   "d": "2026-11-17",
+   "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZUZ2S2FwbkkyamJjUkxzNmd5eEFmNjlIdlYzby1NSGhFNFFPNkZGVE1acndUWDVoUF91WTItanIwdkhWdUFsT3NLamVhR2JnRVlWSGhOUjYzMTQyZGxWY2ZEMFhTWk1UaXAzcXhKenZsanp1a25JenZ6QWVmZ0J2TWtuMTBkeDVFN2V0S215WFNjbXJwY2U1RlV1aVNsVmxQaU9VaXQtdmR1SUl4S1ZhbnE0Ql83MWZxSlJYcVJ2Y1RsTXVaODVHSndoaVVTMDJMMWJKWA?oc=5",
+   "l": "id",
+   "tp": [
+    "tka"
    ]
   },
   {
@@ -1211,6 +1250,16 @@
    "l": "id",
    "tp": [
     "warga"
+   ]
+  },
+  {
+   "t": "Kerja di Klinik Kecantikan Pakai Visa Kunjungan, WN Armenia Diusir dari Bali",
+   "s": "detikcom",
+   "d": "2026-11-17",
+   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUnhYeXFxSEJYRmVaSlJkQm1KQ0xQRXFtbHNCUHFUT0ctSTNnTWVMbFp2ZmtBS1NmRnBPQmloOUx4R25LeGtsYnVJSFZfa1MyUU13Vnhoc0pCdWJBRU9iVWE5Mkk3RXJLN0dJTWxaU25KWnAzOUY2WDhnM2Fmd0hpRjdpa1JFT2dMRUlsLTJBNUFTWEl6cGpUcWJYQndudW13UHRYTGpmSUtBVk5ObGhVd2czeGhTVTlRNnhmd0dpNnJNTXVNdmk1V1dNONIB0AFBVV95cUxQdjlteUxkMG1XVHRvWS13RVN2V0dQcFNMUU9CNU1Sbk53VWIzWFM3SU5rZ0NsOU1OR1RaYkh0OWRfQUh0U0d3TWN5aHdTMUpLY0hrRGFzbWJHck1wMi1xVFdEd0twMm5CamVqamZXWlpMOElCNkFhMjNmdm82c3p6a0F1Z01sR2NZNC15N04tbjZiZkx1RUVXaWFVLWEtaXVKc0xNTkNMYTJoUlMyakZ6UEdqaTU1RHYtZEtKY184VUxFMXJiSFJMX0pYa0hqR01x?oc=5",
+   "l": "id",
+   "tp": [
+    "voa"
    ]
   },
   {
@@ -1287,7 +1336,7 @@
    ]
   },
   {
-   "t": "Korea Tourism Fest 2026 Sapa Surabaya, Ada Program Bebas Visa ke Negeri Ginseng",
+   "t": "Korea Tourism Fest 2026 Sapa Surabaya, Ada Program Bebas Visa ke Negeri Ginseng | Hotel & Travel",
    "s": "kabarbisnis.com",
    "d": "2026-11-13",
    "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPYXdXUEFuWVNlV0ROU2VOb3lDTFRCa0dRVk84ZjVNUGNNZUlKdGkyWHJQSDZBei1pNUJFd3VQU2RVOUJwRjUtdmtwNWNSeWJZaERqU1ZNbk1KY29VdWpLRkhmYUhkY0stcFN5WVk2RWpmSTVUOUk3S2RBcXBSeGNhZy1iekdtSnJVVUJFcm1pbFNDTjFEbXByeXJDU3RSQ0UtLUdCTmlFMGRBYmI1R2NDZUxFdk12UWRWcXAxVw?oc=5",
@@ -1301,6 +1350,16 @@
    "s": "JPNN.com Jatim",
    "d": "2026-11-13",
    "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOOXRSWHFNWFU4b1RvQ3hZbVNCRkJ3dEVscW1maEdMTXB4VkFDd0NHQlZyMDlfM0RvWXVpazFFTE15aGNpeExQMVVIZFN6TTFjZVVtVFJrdFFoZ2ZZa01qcmtwb2p2aHJJanFlLXQ4bk1WQ1oxRnQtWkgwN1RYMDdLdnItZzUwR1lXalpsSHAtN1hiZU1LeGdVT1lmNTB3a2JLTHRhV1hqc0NWdXgzT2lJWFBFem1wamJncUJmZEM2YUZJY1hJNDhqYkxGOA?oc=5",
+   "l": "id",
+   "tp": [
+    "voa"
+   ]
+  },
+  {
+   "t": "Korea Tourism Fest 2026 Sapa Surabaya, Ada Program Bebas Visa ke Negeri Ginseng",
+   "s": "kabarbisnis.com",
+   "d": "2026-11-13",
+   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPYXdXUEFuWVNlV0ROU2VOb3lDTFRCa0dRVk84ZjVNUGNNZUlKdGkyWHJQSDZBei1pNUJFd3VQU2RVOUJwRjUtdmtwNWNSeWJZaERqU1ZNbk1KY29VdWpLRkhmYUhkY0stcFN5WVk2RWpmSTVUOUk3S2RBcXBSeGNhZy1iekdtSnJVVUJFcm1pbFNDTjFEbXByeXJDU3RSQ0UtLUdCTmlFMGRBYmI1R2NDZUxFdk12UWRWcXAxVw?oc=5",
    "l": "id",
    "tp": [
     "voa"
@@ -1327,16 +1386,6 @@
    ]
   },
   {
-   "t": "Indonesia Lists 97 Countries Whose Citizens Qualify for Visa on Arrival",
-   "s": "Yen News",
-   "d": "2026-11-11",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZ2tYWHpzeGRTYlF6dDNGY05hV2Y4NXpZMnhZV0lzTTJUdlpGLXVVY2pwd1J6blVSRnZNOW1NUVJrRV9VUTgtRDNKR2Q4TGdRcFNVSHJrbHUtODc1Y2U3Z1pqZmZ2eVM4WFdLa2daSHppNm15RU5UWDE5Y0d2czVhdnNwNW0xQm96VnRaTWhBZWdqUmZjWWc?oc=5",
-   "l": "en",
-   "tp": [
-    "voa"
-   ]
-  },
-  {
    "t": "Indonesia tightens scrutiny of language training for foreign workers, plans mandatory proficiency test fro",
    "s": "The Economic Times",
    "d": "2026-11-11",
@@ -1344,6 +1393,16 @@
    "l": "en",
    "tp": [
     "tka"
+   ]
+  },
+  {
+   "t": "Indonesia Lists 97 Countries Whose Citizens Qualify for Visa on Arrival",
+   "s": "Yen News",
+   "d": "2026-11-11",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZ2tYWHpzeGRTYlF6dDNGY05hV2Y4NXpZMnhZV0lzTTJUdlpGLXVVY2pwd1J6blVSRnZNOW1NUVJrRV9VUTgtRDNKR2Q4TGdRcFNVSHJrbHUtODc1Y2U3Z1pqZmZ2eVM4WFdLa2daSHppNm15RU5UWDE5Y0d2czVhdnNwNW0xQm96VnRaTWhBZWdqUmZjWWc?oc=5",
+   "l": "en",
+   "tp": [
+    "voa"
    ]
   },
   {
@@ -1368,20 +1427,20 @@
    ]
   },
   {
-   "t": "Indonesia Lists 3 Categories of Golden Visa With Long-Term Residency",
-   "s": "Yen News",
+   "t": "Indonesia Introduces Golden Visa With Long-Term Residency, Lists 5 Categories of Eligible Foreigners",
+   "s": "Legit.ng",
    "d": "2026-11-10",
-   "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZkktcGxfWEVqNktsanRNSE1ab1gwTFZKY21oN0trY1dlLWQ1aHRsRlNsNGRfaHlnU3V0aXNpRVpuRmlNUFpqWnhTME1BMnFqc281TF9uZWV5bFBISnVBNThMMHdreHBnZmV5dnVIQUpWbXVZeGdVN2hLbDFxZEtkMHJ3ZTE1N3otQWgyZlIwRHR3Y09VaE0zZDNB?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVzNKVlFvNmpPbXpzd1pKNUJvb0VqbkNzV2hYT2ctVVNqRUwwZGYwLV9zYVNyNkJlNXpNWjJLMHppYXFzUnhLZ1FOTl9UdDktMEdLUzJhdm56NEdxYVU0NW5wNkJrNlduQnNfX09OR1A1NEhoVFhEV1lJaklIOGg5VUVPaXpyUVFvSEhnTHJaelJVMmVrVWhSaGg0MkFZTXZ6ZDZ3XzhfQTBIRkVGemc4?oc=5",
    "l": "en",
    "tp": [
     "golden"
    ]
   },
   {
-   "t": "Indonesia Introduces Golden Visa With Long-Term Residency, Lists 5 Categories of Eligible Foreigners",
-   "s": "Legit.ng",
+   "t": "Indonesia Lists 3 Categories of Golden Visa With Long-Term Residency",
+   "s": "Yen News",
    "d": "2026-11-10",
-   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVzNKVlFvNmpPbXpzd1pKNUJvb0VqbkNzV2hYT2ctVVNqRUwwZGYwLV9zYVNyNkJlNXpNWjJLMHppYXFzUnhLZ1FOTl9UdDktMEdLUzJhdm56NEdxYVU0NW5wNkJrNlduQnNfX09OR1A1NEhoVFhEV1lJaklIOGg5VUVPaXpyUVFvSEhnTHJaelJVMmVrVWhSaGg0MkFZTXZ6ZDZ3XzhfQTBIRkVGemc4?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZkktcGxfWEVqNktsanRNSE1ab1gwTFZKY21oN0trY1dlLWQ1aHRsRlNsNGRfaHlnU3V0aXNpRVpuRmlNUFpqWnhTME1BMnFqc281TF9uZWV5bFBISnVBNThMMHdreHBnZmV5dnVIQUpWbXVZeGdVN2hLbDFxZEtkMHJ3ZTE1N3otQWgyZlIwRHR3Y09VaE0zZDNB?oc=5",
    "l": "en",
    "tp": [
     "golden"
@@ -1580,66 +1639,6 @@
    "l": "id",
    "tp": [
     "overstay"
-   ]
-  },
-  {
-   "t": "Promosikan Paket Wisata ke WN Istael, Pria Amerika dan Rumania Dideportasi - Bali Populer",
-   "s": "Bali Populer",
-   "d": "2026-10-30",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUXFYdDA4OVN2emlYYXZPT1NEaFJEQUlnZFBZS08zcERVWmpBNzd5blNpRUJheEloNlkzSWdOT3hBb3RZV2loUFJva2U5Tk1pMzBDS3NYZ0RMdmxBMFhLMUZaWFItbXExYm5RcnZzM01CZWJDX3BpXzNvelBBWkh0R1BOaERCUU5wZkctTG5wdVNYMGIteXQ0T29fenhla2FoZlhJSHZnVnpWcTM3dVhMaWdYY0R3b2w5OUHSAb8BQVVfeXFMUGNEdERxMnZYeVc5NlBZbFlYOFl3em9sZlF4YUtyaXNBQjlwUkxwc21WMldEblJRQndXN0t2UzE5dVFhWmRMZUZVMUxNVnZzTUhrbTMxNmJPZm85M2Y1YUgzck9tYWp0Q1QxMFZTdnhZR2preUQtSnJCS3NmSG1ab1c5Z2REZDRWcFl2OEpGNGhKQWYwUHBWa09SM2NEZGZNOTk0ZWM3WHVjWmllVElfaDV5eUdvTHAzZ0NWNlZPN0k?oc=5",
-   "l": "id",
-   "tp": [
-    "overstay"
-   ]
-  },
-  {
-   "t": "Tidak Memiliki Garis Keturunan Indonesia, Bagaimana Bisa Taisei Marukawa Naturalisasi Jadi WNI? Ternyata Begini Aturannya Menurut Undang-Undang - Sketsa Nusantara",
-   "s": "Sketsa Nusantara",
-   "d": "2026-10-08",
-   "u": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQVjVVTXg1LWprZm9fQ1dGak95SElPX0ZZSkpxVkdHYTQ1NG9yZWMtYkI3YlVMNjFxWjFDRWdEYXJiM0ZTSXZmMDEyVjhLTkZMZUVyWUJXNFpXbUlub1h4dDk1WjRiWl9OdXVIVmhQTkR0QnkzTUxVQ1NZeUNteXQ3U0x0bFZQeGVVWktuWENZQVBGUmVzUlhyTkRDVFJDN2NRa19iRDU4bmJUaUVPYWZ2OEg5ZW93MWtLUGZ0VDZRYVFpTDhick5hZTJBU1c1VVhNVUw3bjJFRjE3VTgyN1FHbHdQdC16czR6TXdLV0tkaDdvM2lEdlFWU1JLVHJPemE1RjZoaUh3UHh0NUVTeWQ5SjlHUTRhUUdiOHfSAZ8CQVVfeXFMTW1GanRVaGhNNUFGZ3FzeFFrRW9IMmU2bmVZXzl2bEpIcW1BaWFwa2NQbFRGT1Z4aEVDOG5GYUJFN0VLU1BaNGZXMWJ1RWdFSDhaZ3AyeUFFTDRPYWFsdWxTVUxOU0hVNjlVRGhzS2o2cTdHXzFxOTZzYjZ5Q29WQXcwNy13NVA0T2wtdEZQeEozWmNISU5ZSnhIZlZWR2lQSzVja2FiWTI4T05QZkxsODRnR2tqc1htYXc3S0dTNGFzYmJ4ekZ6eTJ2Ym9YbV9YUUNzRENsLU5TOEw0enpDLWxaYk1Fdnk4My1vTlV6Vm9RRHVmS3dDcEpsTXZGajFfSF94MnBpU2FSenVReTNjQUdzMGZVMGZzQVRpSnAtQ1E?oc=5",
-   "l": "id",
-   "tp": [
-    "warga"
-   ]
-  },
-  {
-   "t": "Anggun C Sasmi Nyanyi Tanah Airku, Status Kewarganegaraan Dipersoalkan",
-   "s": "SINDOnews Lifestyle",
-   "d": "2026-10-06",
-   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVDRNZjczcFFQWUZGLUNxb3huV1NyM1puZVVvRG9URmpFX3Y2VVFCT2F6OUZNdjBMeWZUZ283SThwSURmaWVZVVhjUFpGeGdDeEU5R1JfTU02S0x5VXMwY1Vtbjd4TmxkVEpROF9PNjg1VjdkeV9GdDVDTEppVG9ZWkRsYUdSWmdRZ0RhcmJHWXN2MGF6WTk1V0kxbmRuYk9sOXN4eUpEdVQzeHN5WTJoVllfOU1VNUdIWkNyLVJJdndOSW5XZmUwRlV5UdIBzgFBVV95cUxQLWNrenJTUnppOFpDWks4dFRoZjRER3o4NEZUemNPM1J4clppSTVWVUZFSDF3dTRjdTUwY3k5a3lvNm1OdmFsUDI4bGwzZG5jWDZ3UF9sTTN5VDNURnM4YnhYd3ExWGY2bzJTa05adWJjbE1BM0lFNkRXOXNLT1NWd0sxVk5fbE1CcnotZ0kwVE1FaW50cGZ5ZndBRmluME1xQ2hFQlA2UERqZExvcE1KRlRfQXpLZmFJWmxBRVQ3a0ZIUnpVQmlfUTJrUmpmQQ?oc=5",
-   "l": "id",
-   "tp": [
-    "warga"
-   ]
-  },
-  {
-   "t": "Cek Fakta Status Kewarganegaraan Alyssa Daguise yang Disebut WNA - Indonesians.id",
-   "s": "Indonesians.id",
-   "d": "2026-09-29",
-   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYUo5MVNXMGR3N3FJVVExdzRLejFyRUJudkpsUGxrSGpMZDdXUUo4TFB4UERYelZPOHdwcGNUYUQ3dzE1VlpNWDFjM1FUN25TcHBQVDN1eVdXSkdZWkxsYW1mRVNvZnZHMEpYcE5pU3BTTVRZVmcyejVqUUQzeEloTXBsRVE0dV90czN2TzMxU2VKb3dpd05hRDZISzdTb3p1dDJkZ09JQzh0RzM2LUtrQUxFUXZxWTDSAbwBQVVfeXFMUHdVbUxyTUhLRWIxTFB1Ri0xWEYzcWU3ejllS3JkU3Joald6UUpYc3ZvemhBa01aYnVwSGdmVzdKMTdLV2J0N19MQjNYemFSMjNpNlFkQUZ3bWJMbWx3Q0ZseEw5Y00wUGNvOENqWlpMclZOS1kzc0FsMnNoV2VHdEtyQWppLVdkQ0dLNWowS3dDZGJmanRiYU91S2MwTEdKV3E0ZGFVWTE3T1VkZnBiNWVHVURTSjNnTEpOWFE?oc=5",
-   "l": "id",
-   "tp": [
-    "warga"
-   ]
-  },
-  {
-   "t": "Alyssa Daguise Dihujat setelah Wajah Anak Tersebar di Medsos, Status Kewarganegaraan Ikut Disinggung",
-   "s": "Tribunnews.com",
-   "d": "2026-09-29",
-   "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNMUlXQ2stM2tjRWd5SER5WWxGZnFtc05fckZnZkJCNWR2QThfRnZZMUlYMjNHWUN5c3ZlcVRWNExVcWhYc1RRN1FQcEpRcHBzeEhEVVFsQkROUGpPTlVNaVhoLXNELWpBejJVMkNOVWw4d1lXQ3N0RWdNdzRLVm9YQTBiVmpDeGtVMlhPcDNUWHZReFp4QTd6X2pPVW02eUtzS1pnMTFlQlY1bjFLMlVieUJ5OTBSaUw5SWVHU1k2VnFvT3lOUHZLcUZYQkxhajBvWHBmQ2Uwc0ZMX3NOZlE?oc=5",
-   "l": "id",
-   "tp": [
-    "warga"
-   ]
-  },
-  {
-   "t": "Buntut Panjang Gambar Wajah Anak Bocor di Vlog, Status Kewarganegaraan Alyssa Daguise Disorot",
-   "s": "Tribunnews.com",
-   "d": "2026-09-29",
-   "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTXdjX29mdGdOaXBsdDlvVXVGVHVCMkJhQlBpeS1vQ2pONjRnRUhkQzVUNk9vQVRWWTYxbGJza0VBTzBFRnFxZVB5MmJwbFdyWmpIZUtjNkhBLXByUmQtVTNObWhpZV84R2o4ME1fS1VWWTQzQWxwQnExcXdHX2FhOTE4Q09PbGZRbWNjTkp1WjF6al9YYzVHWUpUakpDb08xUWViTlc1QkJENV9rcFI1T19TQ1JJdHNnTGZCLWZlVldGUnp1Y2tqeTd3c3ZaVVBIVUhtOHEwSTg?oc=5",
-   "l": "id",
-   "tp": [
-    "warga"
    ]
   }
  ]
