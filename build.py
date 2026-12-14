@@ -680,7 +680,7 @@ def page_home():
     nitems = news_for_lang()
     home_news = (f'<section class="sec"><div class="container">{news_block(nitems, 5, tr("Kabar terbaru KITAS & visa Indonesia", "Latest KITAS & Indonesia visa news"), True)}</div></section>') if nitems else ""
     body = f'''
-<section class="hero"><div class="container hero-grid">
+<section class="hero"><div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="hero-fx" aria-hidden="true"></canvas><div class="container hero-grid">
   <div>
     <span class="eyebrow">{tr("Layanan Visa · KITAS · KITAP · Izin Kerja", "Visa · KITAS · KITAP · Work Permit Services")}</span>
     <h1>{tr("Izin tinggal &amp; visa Indonesia, <em>diurus tuntas.</em>", "Indonesian stay permits &amp; visas, <em>handled end to end.</em>")}</h1>

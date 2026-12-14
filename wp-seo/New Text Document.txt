@@ -1,0 +1,39 @@
+Kita mulai dari visaku.org sebagai situs percobaan.
+
+Langkah 1. File yang dipasang
+File-nya ada di komputer Anda:
+C:\Users\PC\Downloads\CLAUDE Folder\visaku.net\wp-seo\visaku-seo-engine.php
+
+Langkah 2. Buka cPanel
+
+Login ke https://clientarea.rumahweb.com.
+Pilih Hosting, klik hosting yang dipakai visaku.org, lalu klik Login cPanel.
+Di cPanel buka File Manager.
+
+Langkah 3. Cari folder situs
+Buka folder situs visaku.org. Biasanya public_html, atau subfolder bernama domainnya jika satu hosting dipakai banyak domain. Cirinya ada folder wp-content dan file wp-config.php.
+
+Langkah 4. Pasang file
+
+Masuk ke wp-content.
+Jika belum ada, klik + Folder lalu buat folder bernama mu-plugins. Semua huruf kecil, dengan tanda hubung.
+Masuk ke mu-plugins, klik Upload, lalu pilih file visaku-seo-engine.php.
+Pastikan nama file tidak berubah dan tidak ada tambahan seperti (1).
+
+Tidak perlu mengaktifkan apa pun di dashboard WordPress. File di mu-plugins langsung aktif.
+
+Langkah 5. Bersihkan cache
+Jika situs memakai LiteSpeed Cache atau WP Rocket, klik Purge All sekali.
+
+Langkah 6. Cek
+
+Buka visaku.org dan pastikan halaman tampil normal.
+Buka https://visaku.org/llms.txt. Seharusnya muncul daftar halaman.
+Klik kanan di beranda lalu View Page Source, dan cari vsk-seo-jsonld. Judul halaman juga seharusnya sudah berganti menjadi "Visaku.org | Kabar & Panduan KITAS, Visa Indonesia Terbaru".
+
+Kalau situs error atau putih kosong: hapus visaku-seo-engine.php dari mu-plugins, dan situs langsung kembali normal.
+
+Langkah 7. Lanjut ke empat situs lain
+Jika visaku.org aman, ulangi Langkah 3–5 dengan file yang sama untuk visaku.id, visaku.co.id, visaku.co, dan visaku.sbs.
+
+Kalau sudah mengunggah ke visaku.org, kabari saya. Saya cek dari sini apakah llms.txt dan judul barunya sudah aktif, lalu kita lanjut ke empat situs berikutnya. Jika ada langkah yang membingungkan, kirim tangkapan layar halaman File Manager.

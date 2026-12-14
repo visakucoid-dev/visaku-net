@@ -246,3 +246,35 @@
     if (pre) { var sel = $('select[name=layanan]', cf); if (sel) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === pre) sel.selectedIndex = i; } } }
   }
 })();
+
+/* Hero: jaringan titik emas bergerak (konstelasi rute), ringan & berhenti saat tak terlihat */
+(function(){
+  var cv=document.querySelector('.hero-fx'); if(!cv||!cv.getContext) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),pts=[],mx=-999,my=-999,run=false,raf=0;
+  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.max(26,Math.min(110,Math.round(W*H/11000)));pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*2.2+1.6,t:Math.random()*6.28});}
+  function draw(){
+    ctx.clearRect(0,0,W,H);var L=170,i,j,p,q,dx,dy,d,a;
+    for(i=0;i<pts.length;i++){p=pts[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;p.t+=.02;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;}
+      dx=p.x-mx;dy=p.y-my;d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120&&d>0&&!reduce){p.x+=dx/d*.9;p.y+=dy/d*.9;}
+      for(j=i+1;j<pts.length;j++){q=pts[j];dx=p.x-q.x;dy=p.y-q.y;d=dx*dx+dy*dy;
+        if(d<L*L){a=(1-Math.sqrt(d)/L)*.75;ctx.strokeStyle='rgba(176,125,0,'+a+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+    }
+    for(i=0;i<pts.length;i++){p=pts[i];a=.75+.25*Math.sin(p.t);ctx.fillStyle='rgba(196,143,10,'+a+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
+      if(p.r>2.6){ctx.strokeStyle='rgba(196,143,10,'+(a*.6)+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(p.x,p.y,p.r+5+3*Math.sin(p.t),0,6.283);ctx.stroke();}}
+  }
+  function loop(){if(!run)return;draw();raf=requestAnimationFrame(loop)}
+  function start(){if(run||reduce)return;run=true;loop()}
+  function stop(){run=false;cancelAnimationFrame(raf)}
+  size();draw();
+  var hero=cv.parentNode;
+  hero.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  hero.addEventListener('mouseleave',function(){mx=my=-999});
+  window.addEventListener('resize',function(){size();draw()});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()}).observe(hero)}else start();
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+})();

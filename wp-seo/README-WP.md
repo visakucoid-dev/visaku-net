@@ -1,6 +1,6 @@
 # Visaku Rank Engine — paket SEO untuk situs WordPress (id, co.id, co, org, sbs)
 
-> Nama plugin: **Visaku Rank Engine** (v1.3). Pasang lewat `wp-seo/visaku-rank-engine.zip` (Plugins → Add New → Upload). Jika ada plugin lama bernama *Visaku SEO Engine*, **Deactivate lalu Delete** dulu.
+> Nama plugin: **Visaku Rank Engine** (v1.3.1, satu file, nama fungsi unik). Pasang lewat `wp-seo/visaku-rank-engine.zip` (Plugins → Add New → Upload). Hapus dulu semua versi lama (folder visaku-seo-engine*, visaku-rank-engine*-OFF, file mu-plugins/visaku-seo-engine.php*).
 > Saklar per situs di file: `indexnow`, `autolinks`, `auto_news` (kabar otomatis di beranda).
 
 Tanpa ubah DNS, tanpa pindah hosting. Satu file PHP per situs, dipasang lewat cPanel Rumahweb.
