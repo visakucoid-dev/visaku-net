@@ -386,6 +386,7 @@ def cmp_table():
 
 # ----------------------------------------------------------------- BAR VISAKU (header atas & footer bawah)
 VSK_MENU = [("https://visaku.id", "Home", "Home"),
+            ("https://visaku.id/jasa-pendirian-usaha/", "Legal", "Legal"),
             ("https://visaku.id/kbli-2025/index.html", "KBLI 2025", "KBLI 2025"),
             ("https://visaku.id/social/index.html", "Social", "Social"),
             ("https://visaku.id/map/index.html", "Map", "Map"),
@@ -516,9 +517,9 @@ def vsk_footer():
         return f'<nav class="vsk-footer__col" aria-label="{aria}"><span class="vsk-footer__label">{label}</span><ul class="vsk-footer__list">{lis}</ul></nav>'
     layanan = col(tr("Layanan", "Services"), tr("Layanan", "Services"), [
         ("https://visaku.id/kbli-2025/index.html", "KBLI 2025"),
+        ("https://visaku.id/jasa-pendirian-usaha/", "Legal"),
         ("https://visaku.id/shop/", "Shop"),
-        ("https://visaku.id/cart/", tr("Keranjang", "Cart")),
-        ("https://visaku.id/member/", tr("Akun", "Account"))])
+        ("https://visaku.id/cart/", tr("Keranjang", "Cart"))])
     komunitas = col("Community", "Community", [
         ("https://visaku.id/social/index.html", "Social Event"), ("https://visaku.id/map/index.html", "WNA Map"),
         ("https://visaku.id/housing/index.html", "Housing"), ("https://visaku.id/wiki/index.html", "Wiki")])
@@ -530,8 +531,9 @@ def vsk_footer():
 <div class="vsk-footer__in">
 <div class="vsk-footer__top">
 <div class="vsk-footer__brand">
-<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-footer-color.png")}" alt="VISAKU" width="150" height="43" loading="lazy"></a>
+<a href="https://visaku.id/landing/index.html" aria-label="Visaku"><img class="vsk-footer__logo" src="{A("assets/logo-footer-color.png")}" alt="VISAKU" width="120" height="34" loading="lazy"></a>
 <p class="vsk-footer__about">{tr("Informasi dan layanan keimigrasian, perizinan, dan pendirian usaha untuk warga negara asing di Indonesia.", "Immigration information and services, permits and business setup for foreign nationals in Indonesia.")}</p>
+<a class="vsk-footer__acct" href="https://visaku.id/member/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"></path></svg><span>{tr("Akun", "Account")}</span></a>
 </div>
 {layanan}{komunitas}{bantuan}
 </div>
