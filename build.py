@@ -484,7 +484,7 @@ def vsk_domains(cls):
     doms = [("https://visaku.id", ".id"), ("https://visaku.co.id", ".co.id"), ("https://visaku.co", ".co"),
             ("https://visaku.net", ".net"), ("https://visaku.org", ".org"), ("https://visaku.sbs", ".sbs")]
     cur = ' aria-current="page"'
-    lis = "".join(f'<li><a href="{u}"{cur if l == ".net" else ""}>{l}</a></li>' for u, l in doms)
+    lis = "".join(f'<li><a href="{u}" rel="nofollow"{cur if l == ".net" else ""}>{l}</a></li>' for u, l in doms)
     return f'<ul class="{cls}" aria-label="{tr("Domain Visaku", "Visaku domains")}">{lis}</ul>'
 
 
