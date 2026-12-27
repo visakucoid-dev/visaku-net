@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 13:18 UTC",
+ "updated": "2026-12-27 19:10 UTC",
  "items": [
   {
    "t": "Imigrasi Samarinda Deportasi Empat WNA Sepanjang 2026",
@@ -20,6 +20,16 @@
    "l": "id",
    "tp": [
     "overstay"
+   ]
+  },
+  {
+   "t": "Orang Asing Calo Tiket BTS Terikat Aturan Keimigrasian. WNA Tak Boleh Sembarangn Ambil Keuntungan di RI, Ini Aturannya",
+   "s": "AFU.id",
+   "d": "2026-12-27",
+   "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNZ2pwOHpkWDBtbVdMTjgtTTIxSVFLWjZXZk1MamlXOEJyNzdfNXY4cTlmdGc2LXRqTVpMcWJpNHl5UkEyMF9Tbm5DcU9vTFFNdmU4WnVfckdWb3lnMDJoVlNsY2lBbll5ekROY2d3QURsSnFWNWVCMC1rNDR3TGYwaS03SWRqbEpfb0F6Ukc5ZHF5Z1pXVXRYX295WFRIUjh5TGVRRDVCZENla1p6ZHZLV1RYSE14OXJILTJDeXZwSnBIRGVVSzdxd2drS29vYzdVVGtsV1hB?oc=5",
+   "l": "id",
+   "tp": [
+    "imigrasi"
    ]
   },
   {
@@ -106,16 +116,6 @@
    ]
   },
   {
-   "t": "WNA China dan Nigeria Mendominasi Deportasi di Tangerang, Total 295 Orang",
-   "s": "BantenDaily",
-   "d": "2026-12-25",
-   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTTJxaEhORmJwdWpMa25lYnJoU1piRWNmQ2VYZE02N0ZEQlhoNXNTdXZNNFYxaGhNcldVUHYwNkpKY1Z4THhpUXlYUW53eU5icndNNzhNdXdZX1hodFdxS0UzRzdKbFNVREpoYkUxZHU2RGhzdnhBdUNQQ2dGNnlHRnRUQlREdXhwQW1xNUl1MGotQnBBaVhtUjdNa0XSAaQBQVVfeXFMTzJZRjYySnBpYTE3V0xON0VzcGtRRGM2ZEd2Sy15QkpOdWtGZ2JKNEkwRk1rZXVFMjlzdnBoTmlqbVdBZ29tTTc1TXZmY0dQZ1AzMnhaay1RTEVFN3AzNVpaN0I1Q1lPbktmdWJMSEFFaGVlWHMxT05tdTBhRXd0Nnd6STBPRTFHZDJwTEJSNk5ld3F2ZVU3ekpXNXg5bllZNGxseE8?oc=5",
-   "l": "id",
-   "tp": [
-    "overstay"
-   ]
-  },
-  {
    "t": "Simpang Siur Data TKA Picu Sorotan Pengawasan Proyek Rp1,2 Triliun di PPN Pengambengan",
    "s": "AFU.id",
    "d": "2026-12-25",
@@ -141,6 +141,16 @@
    "d": "2026-12-25",
    "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSHQ4RWtuT2ZEemVpX0dWdVd1dGhoLUlLRTU2Q1Ryb3Uwa3d3bFQ0VDNHaGJtVlhiMEV0dUN6cWw2RlVSY29FbkNTRkdlS19sTUFOT1hVQXpHWnR5MnhDS0JJOEowdmxmZ3dONzg0SVdibm1BbmVLNWd1OFhJSnhlVE40WlN6Qlo5U21hMXFFOGd6WmVKNWc?oc=5",
    "l": "en",
+   "tp": [
+    "overstay"
+   ]
+  },
+  {
+   "t": "WNA China dan Nigeria Mendominasi Deportasi di Tangerang, Total 295 Orang",
+   "s": "BantenDaily",
+   "d": "2026-12-25",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTTJxaEhORmJwdWpMa25lYnJoU1piRWNmQ2VYZE02N0ZEQlhoNXNTdXZNNFYxaGhNcldVUHYwNkpKY1Z4THhpUXlYUW53eU5icndNNzhNdXdZX1hodFdxS0UzRzdKbFNVREpoYkUxZHU2RGhzdnhBdUNQQ2dGNnlHRnRUQlREdXhwQW1xNUl1MGotQnBBaVhtUjdNa0XSAaQBQVVfeXFMTzJZRjYySnBpYTE3V0xON0VzcGtRRGM2ZEd2Sy15QkpOdWtGZ2JKNEkwRk1rZXVFMjlzdnBoTmlqbVdBZ29tTTc1TXZmY0dQZ1AzMnhaay1RTEVFN3AzNVpaN0I1Q1lPbktmdWJMSEFFaGVlWHMxT05tdTBhRXd0Nnd6STBPRTFHZDJwTEJSNk5ld3F2ZVU3ekpXNXg5bllZNGxseE8?oc=5",
+   "l": "id",
    "tp": [
     "overstay"
    ]
@@ -329,6 +339,16 @@
    ]
   },
   {
+   "t": "Atur Wacana Dwikewarganegaraan, RUU Kewarganegaraan Masuk Target Penyelesaian 2027",
+   "s": "Kompas.com",
+   "d": "2026-12-21",
+   "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOSHp4MlNja2d2SEFkU3p1SFVoMjZ1N0pianlrRmlXRm50QUtvOTR1ZkRiVzhKQi1veFUxal9Vb3luQzZaRHcwNXFOWWFnSXNzNThFYl9pMEo1Z3JZQ0RDcVpLRjNfOWFfd2tDanhpU1ZTRDBKYkotNEJDczhnRTlvamZ1Ykh3WUJGdlExMnF5VUt2NGVMamRiLVZibGJMNmNydVdDVWJkMDRpcHBRaGxIakFJbWVDeXNzdjVQRmRhcmJWNVBGQjZ0bTJNTkVlS1o4RnNudg?oc=5",
+   "l": "id",
+   "tp": [
+    "warga"
+   ]
+  },
+  {
    "t": "Istri Syahganda WNA Belanda, Prabowo Singgung Aturan Kewarganegaraan Ganda",
    "s": "Tribun Video",
    "d": "2026-12-21",
@@ -410,10 +430,10 @@
    ]
   },
   {
-   "t": "Wacana Pemberian Kewarganegaraan Ganda Menguat",
-   "s": "Kantor Berita Kemanusiaan",
+   "t": "Wacana Kewarganegaraan Ganda bagi Anak Hasil Perkawinan Campur, Mungkinkah Diterapkan?",
+   "s": "Kompas.com",
    "d": "2026-12-20",
-   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTFB6d0p0T2RaaXJwQTJLYUNGemxKc3p4aENqaFp3dzQ0bS1uOG9iQWs2MkwyY2hEeGRGUWhFSVRueHpYNmlwa0RUN2VLTEFYU3hEcmJZLUJqeld0S2laLTZKR3BfTGNNaTFRZ2RCdElvSm92MEtza3hKd3JR?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdE1IM1dIOEhDY25EQXZCNmpZYXV2YnVVVmpqYmpIMnNvSWtUN0ZZXzF0Y28yZTB0SmVzOTN6dWg2Mkxudl9NYWFEM1ZDUlJia0hBODlFN1lkdnFMOHRyYm9yZ1IyYzZnbXF3R2VhLU5BSGpWblRnWlpyLUZ2dmFLQm9MQ1ZWUE9pa0ZKXzU1YVpVeEl2OThCYWR2SUoyMi1oNjlMNEJrdEJCOHVnbW9QaWpJeEcwZlZRM0tTRXpGUnFUel9S?oc=5",
    "l": "id",
    "tp": [
     "warga"
@@ -733,17 +753,6 @@
    ]
   },
   {
-   "t": "E31H Visa Keluarga Orang Tua dari Anak Pemegang ITAS/ITAP",
-   "s": "Imigrasi",
-   "d": "2026-12-15",
-   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZzI5NURLQ3ZxZm15ck9yQ2Z5V1VTZk1PbThSX2tqdXk0LUdCSDBMdTAtaDRIQ1R6bERoOURMd05USF84LW9BUGQybHQ5QXNCeHI4dHZCUndheTNBQ0x1UU1SUXB3SUQ4czF5djhGaDNSU19YWS1uQUd3OVRCVkJvNGdqS2loUjlYQXRJWWE2MUdOQ3V4LVhN?oc=5",
-   "l": "id",
-   "tp": [
-    "kitap",
-    "kitas"
-   ]
-  },
-  {
    "t": "C3 Visa Kunjungan Perawatan Kesehatan",
    "s": "Imigrasi",
    "d": "2026-12-15",
@@ -762,6 +771,17 @@
    "tp": [
     "tka",
     "imigrasi"
+   ]
+  },
+  {
+   "t": "E31H Visa Keluarga Orang Tua dari Anak Pemegang ITAS/ITAP",
+   "s": "Imigrasi",
+   "d": "2026-12-15",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZzI5NURLQ3ZxZm15ck9yQ2Z5V1VTZk1PbThSX2tqdXk0LUdCSDBMdTAtaDRIQ1R6bERoOURMd05USF84LW9BUGQybHQ5QXNCeHI4dHZCUndheTNBQ0x1UU1SUXB3SUQ4czF5djhGaDNSU19YWS1uQUd3OVRCVkJvNGdqS2loUjlYQXRJWWE2MUdOQ3V4LVhN?oc=5",
+   "l": "id",
+   "tp": [
+    "kitap",
+    "kitas"
    ]
   },
   {
@@ -1173,6 +1193,16 @@
    "l": "id",
    "tp": [
     "imigrasi"
+   ]
+  },
+  {
+   "t": "Yusril Ihza Mahendra Dukung Wacana Kewarganegaraan Ganda bagi WNI, Apa Saja Batasannya?",
+   "s": "Bewara",
+   "d": "2026-12-07",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMkdSZjNkX1U0WDNMTHkwZWV3X0R0ZHlOSmxZU3g0RFFkZDFkSGtHOEhxby05eDFySjNBN2FmaGx6bHV5cW02WjZsOTRYNUVwNEZGMWhlVlBjQV9CS24tWU9naTBqVXhQaTQ2Q0xybEJzMXJPV0RzVnZSd2VJamhNeHRsMFRtelhJbGV5UzNNMnBuZ3I0MU5OazZOZTFIMTE2em1DLTJzSUl5dw?oc=5",
+   "l": "id",
+   "tp": [
+    "warga"
    ]
   },
   {
@@ -1605,36 +1635,6 @@
    "l": "id",
    "tp": [
     "overstay",
-    "imigrasi"
-   ]
-  },
-  {
-   "t": "Syarat dan Cara Perpanjangan Visa on Arrival – Berita dan Informasi",
-   "s": "Universitas Muhammadiyah Sumatera Utara",
-   "d": "2026-11-20",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9BM3JMRHkxb1JGM24zNVVPS0dfNjZJVXpVMjJxVERVZUJiUUZKWW5Da1J5S2U3Y1NUbFpKU2diNmdfdjFoSmpfVG9NWFlMOWJWT20xbjRiQnZkT0M4RWFlbE5TYkhJd0Y5UzlFQk44cEhnUnd3dTJDR1QxYw?oc=5",
-   "l": "id",
-   "tp": [
-    "voa"
-   ]
-  },
-  {
-   "t": "INTEGRASI SISTEM OSS KEMENINVESTHIL/BKPM, SIAPKerja KEMENAKER, DAN APLIKASI",
-   "s": "Kompasiana.com",
-   "d": "2026-11-20",
-   "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWFAtMGxxbGtlMGJFdUxXVExWdElGWUh2ZnFrSDVETzNvNGVPemRYSEtqWnZnUmY1TWw4MnhSak9xbDB5VWx4anpXNzQxckdsMUlqRVRkbXBRX2ItNEhsdENBbTloSmxYR3hvYlpoajNodEo1cmtIR2Zod1R5UWNULWNvcXRNaHBEV2M4VDZjX0loNWV3LTE2WEVwbHQxeElDeDBoMklHelgyQ0FHNzJwZUpWTkM5TFpDUnk2bzdhVW9MZUI2b3hCSGQ1ZGlyZGdUSTk3WWljX2M?oc=5",
-   "l": "id",
-   "tp": [
-    "investasi"
-   ]
-  },
-  {
-   "t": "Imigrasi Juanda Tindak 294 WNA hingga Oktober 2026, Mayoritas dari China",
-   "s": "JPNN.com Jatim",
-   "d": "2026-11-20",
-   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbHNiMk5lQkhCblV6RG1NZ00wbzZQNTNYZ1hhLXBpeVBVSmxTOGJEWTJSZTl4c00yZUNpSE8xVDdsaS1WcmFxN3FzV2pnZFlqdTc2SUstbktOdTRqa29ERVcwNjlIMndSak5YT0tDVm9qVWFyUzh5cVBKczZPVjExdTVWdl8xR1c3MGNJMzZTMDN1WGFjVXdPRHdwUThyd2loTjlnUjAwVzF0X19rRmc?oc=5",
-   "l": "id",
-   "tp": [
     "imigrasi"
    ]
   }
