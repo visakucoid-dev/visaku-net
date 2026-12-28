@@ -125,8 +125,50 @@ def wa(text):
 
 
 def H(p):
-    """tautan halaman dalam bahasa aktif"""
+    """tautan halaman dalam bahasa aktif (beranda memakai bentuk kanonik / dan /en/, bukan index.html)"""
+    if p == "index.html":
+        return f"{B}{PFX}" or "./"
     return f"{B}{PFX}{p}"
+
+
+ORG_ID = SITE + "/#org"
+HUB_ORG_ID = "https://visaku.id/#org"      # entitas organisasi pusat jaringan Visaku (visaku.id)
+WEB_ID = SITE + "/#website"
+
+
+def crumbs_ld(*items):
+    """BreadcrumbList; items = [(nama, path relatif bahasa aktif)], path '' = beranda."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n + 1, "name": name, "item": f"{SITE}/{PFX}{path}"} for n, (name, path) in enumerate(items)]}
+
+
+def page_ld(kind, name, desc, path, **extra):
+    """Skema halaman biasa (CollectionPage/AboutPage/ContactPage/WebPage) yang terhubung ke WebSite dan organisasi."""
+    o = {"@context": "https://schema.org", "@type": kind, "name": name, "description": desc, "url": f"{SITE}/{PFX}{path}",
+         "inLanguage": LANG, "isPartOf": {"@id": WEB_ID}, "publisher": {"@id": ORG_ID}}
+    o.update(extra)
+    return o
+
+
+def svc_title(s):
+    """Judul halaman layanan, maksimal ~62 karakter: '<nama layanan> | Visaku' (nama tanpa kurung bila terlalu panjang)."""
+    suffix = " | Visaku"
+    n = s["name"]
+    if len(n + suffix) > 62:
+        n = short_name(s)                       # buang keterangan dalam kurung
+    while len(n + suffix) > 62 and (" & " in n or "," in n):
+        n = n.rsplit(" & ", 1)[0] if " & " in n else n.rsplit(",", 1)[0]   # buang butir terakhir daftar
+    if len(n + suffix) > 62:
+        n = n[:62 - len(suffix) - 1].rsplit(" ", 1)[0] + "…"
+    return n + suffix
+
+
+def svc_desc(s):
+    """Deskripsi layanan; bila terlalu pendek (< 95 karakter) ditambah satu kalimat umum agar informatif."""
+    d = s["short"].strip()
+    if len(d) < 95:
+        d = d.rstrip(".") + ". " + tr("Persyaratan, alur proses, dan konsultasi gratis via WhatsApp.", "Requirements, process and free WhatsApp consultation.")
+    return d
 
 
 def A(p):
@@ -169,10 +211,11 @@ def nav_mega():
 
 
 def lang_switch():
+    home = PATH == "index.html"
     if EN():
-        href, label, name = f"{B}{PATH}", "ID", "Bahasa Indonesia"
+        href, label, name = ((B or "./") if home else f"{B}{PATH}"), "ID", "Bahasa Indonesia"
     else:
-        href, label, name = f"{B}en/{'index.html' if PATH == '404.html' else PATH}", "EN", "English"
+        href, label, name = (f"{B}en/" if home else f"{B}en/{'index.html' if PATH == '404.html' else PATH}"), "EN", "English"
     return f'<a class="lang" href="{href}" hreflang="{label.lower()}" lang="{label.lower()}" title="{name}" aria-label="{name}">{ico("globe")}<b>{label}</b></a>'
 
 
@@ -643,7 +686,7 @@ def page_news():
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": tr("Kabar terbaru KITAS, visa & imigrasi Indonesia", "Latest KITAS, visa & Indonesian immigration news"),
            "url": f"{SITE}/{PFX}berita/index.html", "inLanguage": LANG, "dateModified": (NEWS.get("updated") or "")[:10] or None,
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["t"], "url": i["u"]} for n, i in enumerate(items[:20])]}}]
-    return layout(tr("Kabar Terbaru KITAS, Visa & Imigrasi Indonesia (Update Otomatis) | Visaku", "Latest KITAS, Visa & Immigration News Indonesia (Auto-Updated) | Visaku"),
+    return layout(tr("Kabar KITAS, Visa & Imigrasi Indonesia Terbaru | Visaku", "Latest KITAS, Visa & Immigration News Indonesia | Visaku"),
                   tr("Update harian otomatis: kebijakan visa, KITAS, KITAP, izin kerja TKA, VOA, golden visa, dan imigrasi Indonesia dari sumber terpercaya.",
                      "Automatic daily updates: Indonesian visa, KITAS, KITAP, work-permit, VOA, golden visa and immigration news from trusted sources."),
                   body, "berita", ld)
@@ -767,12 +810,15 @@ def page_home():
 {cta_band()}
 <script>window.VISAKU_FINDER={json.dumps(finder_data, ensure_ascii=False)};</script>
 '''
-    org = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Visaku", "url": SITE, "logo": f"{SITE}/assets/logo.png",
+    # Catatan: aggregateRating sengaja tidak ditulis di schema (angka tetap yang tak bisa diverifikasi; Google tidak
+    # menampilkan bintang untuk ulasan mandiri). Tampilkan lagi hanya bila diambil dari sumber nyata dan disebut sumbernya.
+    org = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": ORG_ID, "name": "Visaku", "url": SITE + "/", "logo": f"{SITE}/assets/logo.png",
            "telephone": f"+{WA_NUMBER}", "email": EMAIL, "foundingDate": "2009", "areaServed": "ID",
            "description": tr("Jasa visa, KITAS, KITAP, izin kerja TKA, dan legalitas usaha di Indonesia.", "Visa, KITAS, KITAP, work authorization and business legality services in Indonesia."),
-           "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "120"},
+           "parentOrganization": {"@id": HUB_ORG_ID},
            "sameAs": ["https://visaku.id/", "https://www.facebook.com/visaku.id/", "https://www.instagram.com/myvisaku.id", "https://twitter.com/visakuindonesia"]}
-    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Visaku", "alternateName": "Visaku.net", "url": SITE + "/", "inLanguage": ["id", "en"]}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "@id": WEB_ID, "name": "Visaku", "alternateName": "Visaku.net", "url": SITE + "/",
+            "inLanguage": ["id", "en"], "publisher": {"@id": ORG_ID}}
     return layout(tr("Visaku — Jasa KITAS, Visa & Izin Tinggal Indonesia Terlengkap", "Visaku — Complete KITAS, Visa & Stay Permit Services in Indonesia"),
                   tr(f"Layanan KITAS, KITAP, visa, RPTKA, MERP, dan legalitas usaha untuk WNA di Indonesia. {n} layanan lengkap dengan persyaratan, alur, dan konsultasi gratis.",
                      f"KITAS, KITAP, visa, RPTKA, MERP and business legality services for foreigners in Indonesia. {n} complete services with requirements, process and free consultation."),
@@ -804,7 +850,10 @@ def page_catalog():
     return layout(tr("Semua Layanan Visa, KITAS, KITAP & Legalitas — Visaku", "All Visa, KITAS, KITAP & Legal Services — Visaku"),
                   tr(f"Daftar lengkap {len(svs)} layanan Visaku: KITAS kerja, investor, keluarga, lansia, KITAP, visa kunjungan, RPTKA, MERP, PT PMA, dan lainnya.",
                      f"Full list of {len(svs)} Visaku services: work, investor, family and retirement KITAS, KITAP, visit visas, RPTKA, MERP, PT PMA and more."),
-                  body, "layanan", [])
+                  body, "layanan", [
+                      page_ld("CollectionPage", tr("Semua layanan visa, KITAS & legalitas", "All visa, KITAS & legal services"),
+                              tr(f"Daftar lengkap {len(svs)} layanan Visaku.", f"Full list of {len(svs)} Visaku services."), "layanan/index.html"),
+                      crumbs_ld((tr("Beranda", "Home"), ""), (tr("Layanan", "Services"), "layanan/index.html"))])
 
 
 # ----------------------------------------------------------------- DETAIL
@@ -881,7 +930,7 @@ def page_service(s):
 {cta_band()}'''
     schema = [
         {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "alternateName": s["sub"], "description": s["short"],
-         "provider": {"@type": "ProfessionalService", "name": "Visaku", "url": SITE}, "areaServed": "ID", "serviceType": cc["name"]},
+         "provider": {"@type": "ProfessionalService", "@id": ORG_ID, "name": "Visaku", "url": SITE + "/"}, "areaServed": "ID", "serviceType": cc["name"]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": tr("Beranda", "Home"), "item": f"{SITE}/{PFX}"},
             {"@type": "ListItem", "position": 2, "name": tr("Layanan", "Services"), "item": f"{SITE}/{PFX}layanan/index.html"},
@@ -890,7 +939,7 @@ def page_service(s):
     if s["faqs"]:
         schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faqs"]]})
-    return layout(f"{s['name']} — " + tr("Persyaratan, Proses & Konsultasi | Visaku", "Requirements, Process & Consultation | Visaku"), s["short"], body, "layanan", schema)
+    return layout(svc_title(s), svc_desc(s), body, "layanan", schema)
 
 
 # ----------------------------------------------------------------- PANDUAN
@@ -936,7 +985,10 @@ def page_panduan():
     return layout(tr("Panduan Visa, KITAS & KITAP Indonesia + Glosarium | Visaku", "Indonesia Visa, KITAS & KITAP Guide + Glossary | Visaku"),
                   tr("Panduan lengkap perbedaan visa, KITAS, KITAP, alur proses KITAS kerja, kesalahan umum, serta glosarium istilah keimigrasian Indonesia.",
                      "A complete guide to the differences between visas, KITAS and KITAP, the Work KITAS process, common mistakes and a glossary of Indonesian immigration terms."),
-                  body, "panduan", [])
+                  body, "panduan", [
+                      page_ld("WebPage", tr("Panduan visa, KITAS & KITAP Indonesia + glosarium", "Indonesia visa, KITAS & KITAP guide + glossary"),
+                              tr("Panduan perbedaan visa, KITAS, KITAP dan glosarium istilah keimigrasian.", "Guide to visas, KITAS, KITAP and a glossary of immigration terms."), "panduan.html"),
+                      crumbs_ld((tr("Beranda", "Home"), ""), (tr("Panduan", "Guide"), "panduan.html"))])
 
 
 # ----------------------------------------------------------------- FAQ
@@ -999,7 +1051,11 @@ def page_about():
     return layout(tr("Tentang Visaku — Mitra Legalitas WNA di Indonesia", "About Visaku — Legal Partner for Foreigners in Indonesia"),
                   tr("Visaku sejak 2009 mendampingi ekspatriat, investor, dan keluarga WNA dalam visa, KITAS, KITAP, izin kerja TKA, dan legalitas usaha.",
                      "Since 2009 Visaku has supported expatriates, investors and foreign families with visas, KITAS, KITAP, work authorization and business legality."),
-                  body, "tentang", [])
+                  body, "tentang", [
+                      page_ld("AboutPage", tr("Tentang Visaku", "About Visaku"),
+                              tr("Visaku sejak 2009 mendampingi WNA dalam visa, KITAS, KITAP, izin kerja TKA, dan legalitas usaha.", "Since 2009 Visaku has supported foreigners with visas, KITAS, KITAP, work authorization and business legality."),
+                              "tentang.html", about={"@id": ORG_ID}),
+                      crumbs_ld((tr("Beranda", "Home"), ""), (tr("Tentang", "About"), "tentang.html"))])
 
 
 # ----------------------------------------------------------------- CONTACT
@@ -1034,11 +1090,15 @@ def page_contact():
     return layout(tr("Kontak & Konsultasi Gratis — Visaku", "Contact & Free Consultation — Visaku"),
                   tr("Hubungi Visaku via WhatsApp, telepon, atau email untuk konsultasi gratis visa, KITAS, KITAP, RPTKA, dan legalitas usaha.",
                      "Contact Visaku via WhatsApp, phone or email for a free consultation on visas, KITAS, KITAP, RPTKA and business legality."),
-                  body, "kontak", [])
+                  body, "kontak", [
+                      page_ld("ContactPage", tr("Kontak & konsultasi gratis", "Contact & free consultation"),
+                              tr("Hubungi Visaku via WhatsApp, telepon, atau email.", "Contact Visaku via WhatsApp, phone or email."),
+                              "kontak.html", mainEntity={"@id": ORG_ID}),
+                      crumbs_ld((tr("Beranda", "Home"), ""), (tr("Kontak", "Contact"), "kontak.html"))])
 
 
 def page_404():
-    body = '''<section class="sec"><div class="container" style="text-align:center;max-width:640px"><span class="eyebrow" style="justify-content:center">Error 404</span><h1 style="font-size:4rem">Halaman tidak ditemukan</h1><p style="color:var(--muted)">Tautan yang Anda buka mungkin sudah berpindah. / The link may have moved.</p><p><a class="btn btn-primary" href="/index.html">Beranda</a> <a class="btn btn-ghost" href="/en/index.html">Home (EN)</a></p></div></section>'''
+    body = '''<section class="sec"><div class="container" style="text-align:center;max-width:640px"><span class="eyebrow" style="justify-content:center">Error 404</span><h1 style="font-size:4rem">Halaman tidak ditemukan</h1><p style="color:var(--muted)">Tautan yang Anda buka mungkin sudah berpindah. / The link may have moved.</p><p><a class="btn btn-primary" href="/">Beranda</a> <a class="btn btn-ghost" href="/en/">Home (EN)</a></p></div></section>'''
     return layout("404 — Visaku", "404", body, "", [])
 
 
